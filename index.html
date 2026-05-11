@@ -1595,7 +1595,7 @@ window.bindSlider = function(sliderId, render){
         <h3>The crashcourse</h3>
         <p class="mc-desc">Every concept, definition and formula you need, ordered by exam frequency. Verbatim quotes from handout and slides, plain-English intros, interactive visualisations, and the full formula-booklet audit.</p>
         <div class="mc-stats">
-          <div class="mc-stat"><b>24</b><span>chapters</span></div>
+          <div class="mc-stat"><b>25</b><span>chapters</span></div>
           <div class="mc-stat"><b id="ts-crash-count">0/24</b><span>read</span></div>
         </div>
       </div>
@@ -1674,6 +1674,9 @@ window.bindSlider = function(sliderId, render){
           <tr><td>Viscoplasticity / flow-stress / power law / r-value</td><td></td><td></td><td></td><td></td><td>✓</td><td>•</td><td><span class="tag highyield">⚡ rising</span></td></tr>
           <tr><td>Bending / springback / deep drawing FLD</td><td>•</td><td>•</td><td>✓</td><td>•</td><td>✓</td><td></td><td><span class="tag highyield">⚡ high</span></td></tr>
           <tr><td>Ni superalloys / strengthening mechanisms / gas-turbine alloys / Larson-Miller</td><td>✓</td><td>•</td><td>✓</td><td></td><td>✓</td><td>✓</td><td><span class="tag highyield">⚡ very high</span></td></tr>
+          <tr><td><b>Systems engineering</b> (Form/Function/Operand · vehicle hierarchy · skateboard)</td><td></td><td></td><td></td><td></td><td>✓</td><td>✓</td><td><span class="tag highyield">⚡ rising (40% across last two papers)</span></td></tr>
+          <tr><td>Net-shape / closed-die / completely-closed-die forging · upsetting · powder compaction</td><td>•</td><td>✓</td><td>✓</td><td></td><td></td><td>•</td><td><span class="tag highyield">⚡ high</span></td></tr>
+          <tr><td>Forging vs casting vs machining selection</td><td></td><td>✓</td><td></td><td></td><td></td><td></td><td><span class="tag">moderate</span></td></tr>
           <tr><td>Metal cutting / metal AM</td><td></td><td></td><td></td><td></td><td></td><td></td><td><span class="tag low">low</span></td></tr>
         </tbody>
       </table>
@@ -1681,13 +1684,12 @@ window.bindSlider = function(sliderId, render){
 
       <div class="callout">
         <span class="label">Strategy</span>
-        The six questions per paper almost always decompose as: <b>(Q1)</b> stress-state / yield / viscoplasticity,
-        <b>(Q2)</b> a bulk forming process with a numerical calculation,
-        <b>(Q3)</b> a sheet-metal process with anisotropy / FLD / plane stress,
-        <b>(Q4)</b> HFQ or press hardening of 22MnB5 with CCT sketch,
-        <b>(Q5)</b> digitization / OEE or turbine-component materials.
-        Plan your revision so that you can answer the Q1 mechanics question in 25 minutes — this
-        is the highest-yield part of the paper.
+        The five questions per paper typically decompose as: <b>(Q1)</b> stress-state / yield / viscoplasticity / forging slab,
+        <b>(Q2)</b> press hardening 22MnB5 + tailored properties + digitization/OEE,
+        <b>(Q3)</b> sheet-metal process with anisotropy / FLD / plane stress,
+        <b>(Q4)</b> <em>recently</em>: systems engineering (Form/Function, hierarchy, skateboard) — was previously HFQ-focused,
+        <b>(Q5)</b> Ni superalloys / gas-turbine component selection / Larson-Miller.
+        Plan revision so that you can answer Q1 mechanics in 25 minutes — highest yield. Q4 systems is essentially free marks if you've drilled the verbatim definitions and the multiple-choice patterns.
       </div>
     </section>
 
@@ -2132,12 +2134,12 @@ window.bindSlider = function(sliderId, render){
       <p class="oneline">Cold forming below ~T<sub>m</sub>/3: flow stress rises with strain; modelled by σ = K ε<sup>n</sup>.</p>
       <div class="badges">
         <span class="tag highyield">⚡ HIGH-YIELD</span>
-        <span class="tag pastpaper">🎯 2024 Q1c</span>
+        <span class="tag pastpaper">🎯 2020 Q1 · 2023 Q1 · 2024 Q1c</span>
       </div>
       <div class="plain-intro">
         <div class="pi-label">🌱 In plain English</div>
-        <p>The metal has yielded — now what? In <b>cold</b> conditions, the extra stress σ needed to keep deforming follows a simple power law of strain ε: <b>σ = K·ε<sup>n</sup></b>. K is a material strength constant; n is the strain-hardening exponent. n is just the slope when you plot log σ against log ε — high n means the metal keeps getting stronger as you stretch it, which is exactly what makes thin sheet stretch evenly without necking.</p>
-        <p class="pi-exam"><b>Exam focus:</b> Fit K and n from log-log tensile-test data (2023 Q1 used K=3802, n=1.58). Compute the average flow stress σ̄ = Kε<sup>n</sup>/(n+1) — this gets used inside the slab-method forging calculations in §17.</p>
+        <p>The metal has yielded — now what? Three models in increasing order of fidelity. <b>Rigid-perfectly-plastic</b> (no elasticity, flat plateau) is the simplest. <b>Elastic-perfectly-plastic</b> adds an elastic ramp up to σ<sub>y</sub> then flat. <b>Elastic-linear-strain-hardening</b> adds a sloped post-yield line (slope = E<sub>t</sub>). For real cold-formed metals, replace the post-yield line with a <b>power law σ = Kε<sup>n</sup></b> — that's Hollomon. n is just the log-log slope; high n = uniform stretch, no premature necking.</p>
+        <p class="pi-exam"><b>Exam focus:</b> Sketch the three models from memory (2020 Q1a, 2023 Q1a). Write the constitutive equation for plastic strain ε<sup>p</sup> using E, σ<sub>y</sub>, E<sub>t</sub> (2020 Q1a-ii, 2023 Q1a-ii). Fit K and n from log-log tensile-test data (2024 Q1c gave 249/289 MPa at ε=0.1/0.2 → n≈0.215, K≈408.5 MPa). Compute average flow stress σ̄ = Kε<sup>n</sup>/(n+1) — used inside the slab-method forging calculations in §17.</p>
       </div>
 
 
@@ -2148,6 +2150,69 @@ window.bindSlider = function(sliderId, render){
         <li>Power law (Hollomon): $\sigma=K\varepsilon^n$. $K$ is the strength coefficient, $n$ the strain-hardening exponent.</li>
         <li><b>High $n$ is desirable</b> — it spreads deformation, avoids premature necking, and is critical for stamping, hydroforming and superplastic forming.</li>
       </ul>
+
+      <h3>Three idealised σ–ε models (2020 Q1, 2023 Q1)</h3>
+      <div class="viz">
+        <svg viewBox="0 0 660 220" xmlns="http://www.w3.org/2000/svg">
+          <!-- Three side-by-side σ-ε plots -->
+          <g transform="translate(20,20)">
+            <text x="90" y="0" text-anchor="middle" font-size="11" fill="currentColor" font-weight="600">Rigid-perfectly-plastic</text>
+            <line x1="20" y1="160" x2="180" y2="160" stroke="currentColor"/>
+            <line x1="20" y1="160" x2="20" y2="20" stroke="currentColor"/>
+            <text x="14" y="30" text-anchor="end" font-size="9" fill="currentColor">σ</text>
+            <text x="184" y="170" text-anchor="end" font-size="9" fill="currentColor">ε</text>
+            <!-- Flat plateau at σ_y (no elastic part) -->
+            <line x1="20" y1="60" x2="180" y2="60" stroke="#dc2626" stroke-width="2.4"/>
+            <line x1="20" y1="60" x2="20" y2="160" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="3 2"/>
+            <text x="0" y="64" text-anchor="end" font-size="9" fill="#dc2626">σ_y</text>
+            <text x="90" y="190" text-anchor="middle" font-size="9" fill="currentColor">no elastic; flat at σ_y</text>
+          </g>
+          <g transform="translate(230,20)">
+            <text x="90" y="0" text-anchor="middle" font-size="11" fill="currentColor" font-weight="600">Elastic-perfectly-plastic</text>
+            <line x1="20" y1="160" x2="180" y2="160" stroke="currentColor"/>
+            <line x1="20" y1="160" x2="20" y2="20" stroke="currentColor"/>
+            <text x="14" y="30" text-anchor="end" font-size="9" fill="currentColor">σ</text>
+            <text x="184" y="170" text-anchor="end" font-size="9" fill="currentColor">ε</text>
+            <!-- Elastic ramp + flat plateau -->
+            <line x1="20" y1="160" x2="50" y2="60" stroke="#fb923c" stroke-width="2.4"/>
+            <line x1="50" y1="60" x2="180" y2="60" stroke="#fb923c" stroke-width="2.4"/>
+            <text x="0" y="64" text-anchor="end" font-size="9" fill="#fb923c">σ_y</text>
+            <text x="35" y="105" font-size="9" fill="#fb923c">slope E</text>
+            <text x="90" y="190" text-anchor="middle" font-size="9" fill="currentColor">elastic ramp, then flat</text>
+          </g>
+          <g transform="translate(440,20)">
+            <text x="90" y="0" text-anchor="middle" font-size="11" fill="currentColor" font-weight="600">Elastic-linear strain hardening</text>
+            <line x1="20" y1="160" x2="180" y2="160" stroke="currentColor"/>
+            <line x1="20" y1="160" x2="20" y2="20" stroke="currentColor"/>
+            <text x="14" y="30" text-anchor="end" font-size="9" fill="currentColor">σ</text>
+            <text x="184" y="170" text-anchor="end" font-size="9" fill="currentColor">ε</text>
+            <!-- Elastic ramp + sloped post-yield line -->
+            <line x1="20" y1="160" x2="50" y2="60" stroke="#7ee0a1" stroke-width="2.4"/>
+            <line x1="50" y1="60" x2="180" y2="35" stroke="#7ee0a1" stroke-width="2.4"/>
+            <text x="0" y="64" text-anchor="end" font-size="9" fill="#7ee0a1">σ_y</text>
+            <text x="35" y="105" font-size="9" fill="#7ee0a1">E</text>
+            <text x="120" y="40" font-size="9" fill="#7ee0a1">slope E_t</text>
+            <text x="90" y="190" text-anchor="middle" font-size="9" fill="currentColor">elastic ramp, sloped post-yield</text>
+          </g>
+        </svg>
+        <div class="caption">Three textbook idealisations. <b>Rigid-perfectly-plastic</b>: ignores elastic strain entirely (used in slab method forging calcs). <b>Elastic-perfectly-plastic</b>: respects σ=Eε up to σ_y, then plateau (mild steels approx.). <b>Elastic-linear-strain-hardening</b>: elastic ramp + a post-yield line of slope E_t (the "tangent modulus"). Real metals follow the power law σ = Kε<sup>n</sup> beyond yield — see below.</div>
+      </div>
+
+      <div class="callout thm">
+        <div class="callout-head">
+          <span class="label">Constitutive equations for elastic-linear-strain-hardening (2020 Q1, 2023 Q1)</span>
+          <span class="tag memorise-solid">📕 NOT IN BOOKLET — MEMORISE</span>
+        </div>
+        Total strain decomposition: $\varepsilon = \varepsilon^e + \varepsilon^p$.
+        <ul>
+          <li><b>Elastic part:</b> $\varepsilon^e = \sigma/E$.</li>
+          <li><b>Plastic part for σ ≥ σ_y:</b>
+        $$ \varepsilon^{p} = \frac{\sigma-\sigma_y}{E_t} $$
+        </li>
+          <li><b>Total strain:</b> $\varepsilon = \dfrac{\sigma}{E} + \dfrac{\sigma-\sigma_y}{E_t}$ for $\sigma \ge \sigma_y$.</li>
+        </ul>
+        <div class="small"><b>Worked numerical (2020 Q1a-ii):</b> with $E=200$ GPa, $\sigma_y=100$ MPa, $E_t=300$ MPa, the plastic strain is $\varepsilon^p = (\sigma - 100)/300$ for $\sigma \ge 100$ MPa.</div>
+      </div>
 
       <h3>Definitions — verbatim</h3>
       <div class="callout def">
@@ -2570,12 +2635,12 @@ window.bindSlider = function(sliderId, render){
       <p class="oneline">Thin-sheet assumption — σ<sub>3</sub> ≈ 0 — lets you parameterise every forming mode by two numbers, the stress ratio α and strain ratio β.</p>
       <div class="badges">
         <span class="tag highyield">⚡ HIGH-YIELD</span>
-        <span class="tag pastpaper">🎯 2022 Q2 · 2023 Q2 · 2025 Q3</span>
+        <span class="tag pastpaper">🎯 2020 Q5 · 2022 Q2 · 2023 Q2 · 2025 Q3</span>
       </div>
       <div class="plain-intro">
         <div class="pi-label">🌱 In plain English</div>
         <p>Sheets are thin, so the through-thickness stress σ₃ ≈ 0 — a huge simplification. With σ₃=0 you can describe any sheet stress with one number: the ratio <b>α = σ₂/σ₁</b>. The strain version is <b>β = ε₂/ε₁</b>. There's a fixed conversion between α and β, so knowing one gives the other. These two ratios are the bread and butter of every Q3 sheet-forming question.</p>
-        <p class="pi-exam"><b>Exam focus:</b> Convert α ↔ β both ways (the conversion sits in the formulae summary). Compute the effective stress σ̄ = σ₁√(α²−α+1). 2022 Q2 and 2025 Q3 both turn on this calculation — practise it until it's automatic.</p>
+        <p class="pi-exam"><b>Exam focus:</b> Convert α ↔ β both ways (this conversion is <b>not</b> in the formula booklet — see the formulae summary at the end of this pack and memorise it). Compute the effective stress σ̄ = σ₁√(α²−α+1). 2022 Q2 and 2025 Q3 both turn on this calculation — practise it until it's automatic.</p>
       </div>
 
 
@@ -2617,6 +2682,100 @@ window.bindSlider = function(sliderId, render){
         </tbody>
       </table>
 
+      <div class="viz">
+        <svg viewBox="0 0 620 360" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="psarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+          </defs>
+          <text x="310" y="14" text-anchor="middle" font-size="13" fill="currentColor" font-weight="600">Plane-stress strain-path map (ε₂ vs ε₁ with corresponding α/β)</text>
+
+          <!-- LEFT panel: strain-space (FLD-style) with strain paths -->
+          <g transform="translate(40 40)">
+            <text x="120" y="-8" text-anchor="middle" font-size="11" fill="currentColor" font-weight="600">strain space — ε₂ vs ε₁</text>
+            <!-- axes -->
+            <line x1="120" y1="0" x2="120" y2="240" stroke="currentColor"/>
+            <line x1="0" y1="120" x2="240" y2="120" stroke="currentColor"/>
+            <!-- arrowheads on axes -->
+            <line x1="120" y1="240" x2="120" y2="246" stroke="currentColor" marker-end="url(#psarr)"/>
+            <line x1="240" y1="120" x2="246" y2="120" stroke="currentColor" marker-end="url(#psarr)"/>
+            <text x="125" y="-2" font-size="10" fill="currentColor">ε₁</text>
+            <text x="248" y="116" font-size="10" fill="currentColor">ε₂</text>
+            <!-- gridlines (light) -->
+            <line x1="60" y1="0" x2="60" y2="240" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="2 3"/>
+            <line x1="180" y1="0" x2="180" y2="240" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="2 3"/>
+            <line x1="0" y1="60" x2="240" y2="60" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="2 3"/>
+            <line x1="0" y1="180" x2="240" y2="180" stroke="currentColor" stroke-opacity="0.15" stroke-dasharray="2 3"/>
+
+            <!-- Strain paths (lines from origin) — only ε₁ ≥ 0 (drawing/forming side) -->
+            <!-- Uniaxial tension: β = -0.5, slope dε₂/dε₁ = -0.5 in our (right-up = +ε₁, up-right = +ε₂) ... 
+                 Note: I want positive ε₁ to go DOWN (since y axis here goes down for visual layout).
+                 Easier: draw from origin (120,120) outward. ε₁ axis: vertical down. ε₂ axis: horizontal right.
+                 Path slope = β = ε₂ / ε₁. Length normalised. -->
+            <!-- Convert: from (120,120) draw to (120 + 100β, 120 + 100) for ε₁ = 1. 
+                 For β = -0.5: (120-50, 220) -->
+            <line x1="120" y1="120" x2="70"  y2="220" stroke="#f472b6" stroke-width="2"/>
+            <text x="40" y="226" font-size="9" fill="#f472b6">β=−0.5 uniaxial</text>
+            <!-- β = 0 plane strain (vertical) -->
+            <line x1="120" y1="120" x2="120" y2="226" stroke="#7ee0a1" stroke-width="2"/>
+            <text x="124" y="234" font-size="9" fill="#7ee0a1">β=0 plane strain</text>
+            <!-- β = +0.5 -->
+            <line x1="120" y1="120" x2="170" y2="220" stroke="#a78bfa" stroke-width="2"/>
+            <text x="172" y="226" font-size="9" fill="#a78bfa">β=+0.5</text>
+            <!-- β = +1 equi-biaxial -->
+            <line x1="120" y1="120" x2="220" y2="220" stroke="#fb923c" stroke-width="2"/>
+            <text x="190" y="208" font-size="9" fill="#fb923c">β=+1 biaxial</text>
+
+            <!-- Origin label -->
+            <circle cx="120" cy="120" r="2" fill="currentColor"/>
+            <text x="106" y="114" font-size="9" fill="currentColor">0</text>
+
+            <!-- Hatched failure region above some imagined FLC -->
+            <path d="M 60 30 Q 120 70 180 30 Q 220 30 220 0 L 60 0 Z" fill="#dc262611" stroke="#dc2626" stroke-width="0.8" stroke-dasharray="3 2"/>
+            <text x="120" y="20" text-anchor="middle" font-size="9" fill="#dc2626" font-style="italic">FLC — failure above</text>
+          </g>
+
+          <!-- RIGHT panel: a small "process examples" annotation column -->
+          <g transform="translate(330 40)">
+            <text x="130" y="-8" text-anchor="middle" font-size="11" fill="currentColor" font-weight="600">canonical (α, β) points</text>
+            <line x1="0" y1="240" x2="260" y2="240" stroke="currentColor" stroke-opacity="0.4"/>
+
+            <!-- Each row: dot of color + label + α value + process -->
+            <g transform="translate(0,18)">
+              <circle cx="10" cy="0" r="4" fill="#f472b6"/>
+              <text x="22" y="4" font-size="10" fill="currentColor"><tspan font-weight="600">α = 0,  β = −0.5</tspan> · uniaxial tension</text>
+              <text x="22" y="18" font-size="9" fill="currentColor" opacity="0.7">tensile strip; flange wall (deep draw)</text>
+            </g>
+            <g transform="translate(0,52)">
+              <circle cx="10" cy="0" r="4" fill="#7ee0a1"/>
+              <text x="22" y="4" font-size="10" fill="currentColor"><tspan font-weight="600">α = 0.5, β = 0</tspan> · plane strain</text>
+              <text x="22" y="18" font-size="9" fill="currentColor" opacity="0.7">deep-drawn cup wall; FLC minimum</text>
+            </g>
+            <g transform="translate(0,86)">
+              <circle cx="10" cy="0" r="4" fill="#a78bfa"/>
+              <text x="22" y="4" font-size="10" fill="currentColor"><tspan font-weight="600">α = 0.8, β = +0.5</tspan> · 2022 Q2 setting</text>
+              <text x="22" y="18" font-size="9" fill="currentColor" opacity="0.7">hemispherical-die contact zone</text>
+            </g>
+            <g transform="translate(0,120)">
+              <circle cx="10" cy="0" r="4" fill="#fb923c"/>
+              <text x="22" y="4" font-size="10" fill="currentColor"><tspan font-weight="600">α = 1,   β = +1</tspan> · equi-biaxial</text>
+              <text x="22" y="18" font-size="9" fill="currentColor" opacity="0.7">cup bottom; bulge-test apex</text>
+            </g>
+            <g transform="translate(0,158)">
+              <circle cx="10" cy="0" r="4" fill="currentColor" opacity="0.6"/>
+              <text x="22" y="4" font-size="10" fill="currentColor" opacity="0.85"><tspan font-weight="600">α = −1, β = −1</tspan> · pure shear</text>
+              <text x="22" y="18" font-size="9" fill="currentColor" opacity="0.7">torsion; shear zones</text>
+            </g>
+
+            <!-- Conversion equation -->
+            <g transform="translate(0,210)">
+              <text x="0" y="0" font-size="10" fill="currentColor" font-weight="600">α ↔ β (memorise — not in booklet):</text>
+              <text x="0" y="18" font-size="11" fill="currentColor" font-family="serif" font-style="italic">α = (2β+1)/(2+β),  β = (2α−1)/(2−α)</text>
+            </g>
+          </g>
+        </svg>
+        <div class="caption">Left: strain space showing the four canonical strain paths radiating from the origin — slope of each ray equals β. Above some envelope (the FLC, §9) the sheet necks. Right: the corresponding (α, β) pairs and the processes they describe. The α↔β conversion lives in the lecture handout, not the formula booklet — memorise the result.</div>
+      </div>
+
       <h3>Worked example — uniaxial on a hemispherical die (2022 Q2)</h3>
       <div class="callout example">
         <span class="label">🎯 Past paper · 2022 Q2b-d</span>
@@ -2636,6 +2795,53 @@ window.bindSlider = function(sliderId, render){
         The in-plane stress $\sigma_\theta$ is of order $\sigma_Y$ (the sheet is yielding), so $p\approx\sigma_Y\cdot t/R = \sigma_Y/100$. So $\sigma_3$ (between $0$ on the free face and $-p$ on the punch face) is at most ~1% of the in-plane stress ⇒ set $\sigma_3=0$. <b>Plane stress is valid.</b>
       </div>
 
+      <h3>Welded blank under uniaxial tension — full procedure (2020 Q5b · 2025 Q3b · both 14%)</h3>
+      <div class="callout">
+        <span class="label">The standard examiner's setup</span>
+        <p>A flat tensile specimen has a <b>parent material</b> region (call it zone A — outside the weld) and a <b>weld zone</b> in the middle (zone B). The two zones have different flow-stress laws and different thicknesses:</p>
+        <ul>
+          <li>Parent (A): $\sigma_A = K_1\,\bar\varepsilon_A^{\,n}$, thickness $t_A$.</li>
+          <li>Weld (B):   $\sigma_B = K_2\,\bar\varepsilon_B^{\,n}$, thickness $t_B$.</li>
+          <li>Both zones share the same $n$. Typical numbers used in 2020 / 2025: $K_1=300$ MPa, $K_2=150$ MPa, $n=1$, $t_A=1.5$ mm, $t_B=1.6$ mm, weld length 4 mm in an 80 mm gauge.</li>
+        </ul>
+        <p>The whole specimen is pulled axially to give an overall elongation (e.g. 80 → 88 mm). Zone A is in <b>uniaxial tension</b> (β_A = −0.5, α_A = 0). Zone B is <em>not</em> uniaxial: it sees a different (α_B, β_B) because the bonded interface forces strain compatibility while the area mismatch forces stress equilibrium.</p>
+      </div>
+
+      <div class="callout thm">
+        <div class="callout-head">
+          <span class="label">The four governing equations — derive then solve</span>
+          <span class="tag memorise-solid">📕 NOT IN BOOKLET — MEMORISE PROCEDURE</span>
+        </div>
+        <p><b>1 · Compatibility (transverse strain matches across the weld interface — no necking):</b> $\varepsilon_{2B}=\varepsilon_{2A}$. Because $\varepsilon_{2A}=\beta_A\varepsilon_{1A}=-0.5\,\varepsilon_{1A}$:
+        $$ \varepsilon_{1B} = \frac{\varepsilon_{2B}}{\beta_B} = \frac{-0.5\,\varepsilon_{1A}}{\beta_B} $$
+        </p>
+        <p><b>2 · Force equilibrium across the weld interface:</b> $\sigma_{1A}\,t_A = \sigma_{1B}\,t_B$, so $\sigma_{1B} = \sigma_{1A}\,(t_A/t_B)$. Then $\bar\sigma_B = \sigma_{1B}\sqrt{1-\alpha_B+\alpha_B^{\,2}} = \sigma_{1A}\,(t_A/t_B)\sqrt{1-\alpha_B+\alpha_B^{\,2}}$.</p>
+        <p><b>3 · Constitutive law in each zone:</b>
+        $\bar\sigma_A=K_1\bar\varepsilon_A^{\,n}$ and $\bar\sigma_B=K_2\bar\varepsilon_B^{\,n}$, with $\bar\varepsilon=(2/\sqrt 3)\sqrt{1+\beta+\beta^2}\,\varepsilon_1$.</p>
+        <p><b>4 · α↔β coupling:</b> $\alpha_B=(2\beta_B+1)/(2+\beta_B)$.</p>
+        <p>For zone A in pure uniaxial tension ($\alpha_A=0$, $\beta_A=-0.5$): $\sigma_{1A}=\bar\sigma_A=K_1\varepsilon_{1A}^{\,n}$.</p>
+        <p>Substituting equation 3 (B) using equation 1 (B) and equation 2 reduces to a single nonlinear equation in $\beta_B$ alone:
+        $$ -2\beta_B\sqrt 3\,\frac{t_A}{t_B}\sqrt{1-\alpha_B+\alpha_B^{\,2}} = \sqrt{1+\beta_B+\beta_B^{\,2}} $$
+        For the 2020/2025 numbers ($K_1=300$, $K_2=150$, $n=1$, $t_A=1.5$, $t_B=1.6$): <b>$\beta_B = -0.3$, $\alpha_B = 0.24$</b>.</p>
+      </div>
+
+      <div class="callout example">
+        <span class="label">📝 Worked example — 2020 Q5b / 2025 Q3b (verbatim)</span>
+        <p><b>Step 1.</b> Identify zone A as parent (uniaxial): $\beta_A = -0.5$, $\alpha_A = 0$, $\sigma_{1A}=\bar\sigma_A=K_1\varepsilon_{1A}=300\,\varepsilon_{1A}$ (since $n=1$).</p>
+        <p><b>Step 2.</b> Solve the four-equation system for zone B: $\beta_B = -0.3$, $\alpha_B = 0.24$ (from the boxed cubic above with the given $K_1$, $K_2$, $t_A$, $t_B$).</p>
+        <p><b>Step 3.</b> Total true strain along axis = $\ln(L/L_0) = \ln(88/80) = 0.0953$. Elongation splits between the two zones: each zone contributes its own $\varepsilon_1$ weighted by its length, but using the gauge-length formula:
+        $$ \varepsilon_t = \varepsilon_{1A}+\varepsilon_{1B} = \varepsilon_{1A}\Bigl(1 - \frac{0.5}{\beta_B}\Bigr) = 0.0953 $$
+        With $\beta_B = -0.3$: $\varepsilon_{1A}(1 + 1.667) = 0.0953 \Rightarrow \boxed{\varepsilon_{1A} = 0.0357}$.</p>
+        <p><b>Step 4.</b> Stress in zone A: $\sigma_{1A} = 300\times 0.0357 = \mathbf{10.71\text{ MPa}}$.</p>
+        <p><b>Step 5.</b> Current cross-section of zone A from incompressibility:
+        <br>Thickness: $\varepsilon_{3A}=\ln(t/t_0)=-0.5\,\varepsilon_{1A}=-0.01785\Rightarrow t=t_0\,e^{-0.01785}=1.5\times 0.9823=\mathbf{1.47\text{ mm}}$.
+        <br>Width: $\varepsilon_{2A}=\ln(w/w_0)=-0.5\,\varepsilon_{1A}=-0.01785\Rightarrow w=12\times 0.9823=\mathbf{11.79\text{ mm}}$.</p>
+        <p><b>Step 6.</b> Tensile force at the gauge:
+        $$ F = \sigma_{1A}\cdot t \cdot w = 10.71 \times 1.47 \times 11.79 = \mathbf{185.6\text{ N}} $$
+        </p>
+        <div class="small"><b>Sanity check:</b> Same answer in both 2020 Q5b and 2025 Q3b because the question is mechanically identical (only the question number changed). The weld is <em>thicker</em> than the parent (1.6 vs 1.5 mm), so it carries less stress per unit area, lets parent stretch first, and you measure parent's force at the section reduced by lateral incompressibility.</div>
+      </div>
+
       <h3>Pitfalls &amp; examiner traps</h3>
       <div class="callout trap">
         <span class="label">⚠️ Watch out</span>
@@ -2644,6 +2850,8 @@ window.bindSlider = function(sliderId, render){
           <li>β in the question can be for <em>either</em> strain path — check whether the sheet is being stretched or compressed transversely. β = −0.5 is uniaxial tension <em>or</em> compression depending on sign of dε₁.</li>
           <li>Don't mix up "plane stress" (σ<sub>3</sub>=0) with "plane strain" (ε<sub>2</sub>=0, which is β=0).</li>
           <li>For sheet forming the thickness direction is typically "3". For the slab-method on upsetting, "y" is the compression direction (see §17).</li>
+          <li><b>Welded blank trap:</b> equilibrium uses $\sigma_{1A}t_A=\sigma_{1B}t_B$, not $\bar\sigma_A t_A=\bar\sigma_B t_B$. Use the longitudinal stress, not the effective stress.</li>
+          <li><b>Welded blank β solve:</b> the cubic-like equation in $\beta_B$ has multiple roots — pick the physical one ($\beta_B$ between $-0.5$ and $0$ for stretched parent + thicker-and-thicker weld).</li>
         </ul>
       </div>
 
@@ -3297,12 +3505,122 @@ window.bindSlider = function(sliderId, render){
       </div>
 
 
-      <h3>Definitions — verbatim</h3>
-      <div class="callout def">
-        <span class="label">Definition · Deep drawing</span>
-        "The sheet metal is drawn into a forming die by the mechanical action of a punch."
-        The blank holder applies a holding force; the punch pushes the sheet down; the flange flows inward under biaxial stress.
+      <h3>Deep drawing geometry &amp; zone identification</h3>
+      <div class="viz">
+        <svg viewBox="0 0 620 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="ddarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+            <marker id="ddarrPink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f472b6"/></marker>
+            <marker id="ddarrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7ee0a1"/></marker>
+          </defs>
+
+          <!-- Title -->
+          <text x="310" y="16" text-anchor="middle" font-size="13" fill="currentColor" font-weight="600">Deep drawing — punch, die, blank holder, blank</text>
+
+          <!-- ===== Cross-section axis-symmetric (left half mirrored) ===== -->
+          <!-- Centreline -->
+          <line x1="310" y1="40" x2="310" y2="270" stroke="currentColor" stroke-dasharray="4 3" stroke-width="0.8"/>
+          <text x="316" y="45" font-size="9" fill="currentColor" opacity="0.65">⌀ axis</text>
+
+          <!-- Die body (right side): two L-shapes leaving an opening for the cup -->
+          <!-- Right die -->
+          <path d="M 380 110 L 540 110 L 540 250 L 410 250 L 410 165 Q 410 155 420 155 L 460 155 Q 470 155 470 145" fill="#60a5fa22" stroke="#60a5fa" stroke-width="1.5"/>
+          <!-- Left die (mirror) -->
+          <path d="M 240 110 L 80 110 L 80 250 L 210 250 L 210 165 Q 210 155 200 155 L 160 155 Q 150 155 150 145" fill="#60a5fa22" stroke="#60a5fa" stroke-width="1.5"/>
+
+          <!-- Die radius indicator (small arc) -->
+          <text x="430" y="180" font-size="9" fill="#60a5fa">die radius r_d</text>
+          <line x1="425" y1="170" x2="412" y2="160" stroke="#60a5fa" stroke-width="0.8"/>
+
+          <!-- Blank holder (right side annular flat) -->
+          <rect x="380" y="80" width="120" height="20" fill="#a78bfa55" stroke="#a78bfa" stroke-width="1.2"/>
+          <!-- Blank holder (left side) -->
+          <rect x="120" y="80" width="120" height="20" fill="#a78bfa55" stroke="#a78bfa" stroke-width="1.2"/>
+          <text x="500" y="74" font-size="10" fill="#a78bfa" font-weight="600">Blank holder</text>
+          <line x1="498" y1="78" x2="490" y2="80" stroke="#a78bfa" stroke-width="0.6"/>
+          <!-- Blank-holder force arrows -->
+          <line x1="440" y1="60" x2="440" y2="78" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#ddarr)"/>
+          <line x1="180" y1="60" x2="180" y2="78" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#ddarr)"/>
+          <text x="442" y="58" font-size="10" fill="#a78bfa">F_BH</text>
+
+          <!-- Punch (centre, descending) -->
+          <rect x="270" y="20" width="80" height="180" fill="#a78bfa33" stroke="#a78bfa" stroke-width="1.5"/>
+          <text x="310" y="35" text-anchor="middle" font-size="10" fill="#a78bfa" font-weight="600">Punch</text>
+          <!-- Punch downward force -->
+          <line x1="310" y1="0" x2="310" y2="20" stroke="#a78bfa" stroke-width="1.8" marker-end="url(#ddarr)"/>
+          <text x="320" y="14" font-size="10" fill="#a78bfa">F_p</text>
+
+          <!-- Blank (deformed cup) - drawn pink -->
+          <!-- Flange (right) - flat between blank holder and die surface -->
+          <path d="M 350 100 L 478 100" stroke="#f472b6" stroke-width="3" fill="none"/>
+          <!-- Wall (right side) - vertical -->
+          <path d="M 350 100 L 350 200" stroke="#f472b6" stroke-width="3" fill="none"/>
+          <!-- Bottom (right) - horizontal -->
+          <path d="M 350 200 L 310 200" stroke="#f472b6" stroke-width="3" fill="none"/>
+          <!-- Mirror (left) -->
+          <path d="M 270 100 L 142 100" stroke="#f472b6" stroke-width="3" fill="none"/>
+          <path d="M 270 100 L 270 200" stroke="#f472b6" stroke-width="3" fill="none"/>
+          <path d="M 270 200 L 310 200" stroke="#f472b6" stroke-width="3" fill="none"/>
+
+          <!-- Zone labels with leaders -->
+          <!-- Flange zone -->
+          <rect x="395" y="92" width="80" height="16" fill="rgba(244,114,182,0.10)" stroke="none"/>
+          <text x="435" y="103" text-anchor="middle" font-size="9.5" fill="#f472b6" font-weight="600">flange (shrink)</text>
+          <!-- Wall zone -->
+          <text x="368" y="153" font-size="9.5" fill="#f472b6" font-weight="600">wall</text>
+          <text x="368" y="166" font-size="9" fill="#f472b6">(plane strain)</text>
+          <!-- Bottom zone -->
+          <text x="310" y="218" text-anchor="middle" font-size="9.5" fill="#f472b6" font-weight="600">bottom (biaxial)</text>
+
+          <!-- Flange flow-in arrow -->
+          <line x1="490" y1="130" x2="465" y2="130" stroke="#f472b6" stroke-width="1.4" marker-end="url(#ddarrPink)"/>
+          <line x1="130" y1="130" x2="155" y2="130" stroke="#f472b6" stroke-width="1.4" marker-end="url(#ddarrPink)"/>
+          <text x="495" y="133" font-size="9" fill="#f472b6">flows in</text>
+
+          <!-- Stress arrows in flange (compressive hoop, tensile radial) -->
+          <g transform="translate(440 130)">
+            <!-- compressive hoop (tangential, into page-out symbol simplified as inward arrows) -->
+            <line x1="-12" y1="0" x2="-3" y2="0" stroke="#dc2626" stroke-width="1" marker-end="url(#ddarr)"/>
+            <line x1="12" y1="0" x2="3" y2="0" stroke="#dc2626" stroke-width="1" marker-end="url(#ddarr)"/>
+            <text x="0" y="-6" text-anchor="middle" font-size="8" fill="#dc2626">σ_θ &lt; 0</text>
+          </g>
+
+          <!-- Bottom zone biaxial arrows -->
+          <g transform="translate(310 240)">
+            <line x1="-3" y1="0" x2="-15" y2="0" stroke="#16a34a" stroke-width="1" marker-end="url(#ddarrGreen)"/>
+            <line x1="3" y1="0" x2="15" y2="0" stroke="#16a34a" stroke-width="1" marker-end="url(#ddarrGreen)"/>
+            <line x1="0" y1="-3" x2="0" y2="-15" stroke="#16a34a" stroke-width="1" marker-end="url(#ddarrGreen)"/>
+            <line x1="0" y1="3" x2="0" y2="15" stroke="#16a34a" stroke-width="1" marker-end="url(#ddarrGreen)"/>
+            <text x="22" y="3" font-size="8" fill="#16a34a">σ_1 = σ_2 &gt; 0</text>
+          </g>
+
+          <!-- Punch motion -->
+          <line x1="240" y1="220" x2="240" y2="240" stroke="currentColor" stroke-width="1.4" marker-end="url(#ddarr)"/>
+          <text x="225" y="248" font-size="9" fill="currentColor">stroke</text>
+
+          <!-- Die label -->
+          <text x="510" y="180" font-size="10" fill="#60a5fa" font-weight="600">Die</text>
+
+          <!-- Legend -->
+          <g transform="translate(20 280)">
+            <rect width="14" height="10" x="0" y="0" fill="#a78bfa55" stroke="#a78bfa"/>
+            <text x="20" y="9" font-size="10" fill="currentColor">Tooling (punch / blank holder)</text>
+            <rect width="14" height="10" x="220" y="0" fill="#60a5fa22" stroke="#60a5fa"/>
+            <text x="240" y="9" font-size="10" fill="currentColor">Die</text>
+            <line x1="320" y1="5" x2="334" y2="5" stroke="#f472b6" stroke-width="3"/>
+            <text x="340" y="9" font-size="10" fill="currentColor">Blank (sheet metal)</text>
+          </g>
+          <g transform="translate(20 300)">
+            <line x1="0" y1="5" x2="14" y2="5" stroke="#dc2626" stroke-width="1.2" marker-end="url(#ddarr)"/>
+            <text x="20" y="9" font-size="10" fill="#dc2626">Compressive stress</text>
+            <line x1="180" y1="5" x2="194" y2="5" stroke="#16a34a" stroke-width="1.2" marker-end="url(#ddarrGreen)"/>
+            <text x="200" y="9" font-size="10" fill="#16a34a">Tensile stress</text>
+          </g>
+        </svg>
+        <div class="caption">Axisymmetric cross-section. The blank holder presses down on the flange (force F_BH); as the punch descends (F_p), the flange flows radially inward through the die radius. Three zones along the deformed blank: flange (compressive hoop, tensile radial — shrink), wall (plane strain), bottom (biaxial tension under the punch). High r̄ (§8) widens the safe operating window.</div>
       </div>
+
+      <h3>Definitions — verbatim</h3>
       <div class="callout def">
         <span class="label">Definition · Stretch forming</span>
         The blank is <b>locked</b> around its perimeter (drawbead / clamp) and stretched by a punch. Material does not flow in — it thins locally.
@@ -3385,6 +3703,116 @@ window.bindSlider = function(sliderId, render){
         <li>Inject liquid at high pressure (up to <b>400 MPa</b>) inside.</li>
         <li>Simultaneously feed the tube axially from both ends — material is fed into the expanded region so it doesn't burst.</li>
       </ol>
+
+      <div class="viz">
+        <svg viewBox="0 0 640 280" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="thfarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+            <marker id="thfPunch" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/></marker>
+            <marker id="thfWater" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3b82f6"/></marker>
+          </defs>
+          <text x="320" y="14" text-anchor="middle" font-size="13" fill="currentColor" font-weight="600">Tube hydroforming — four process stages</text>
+
+          <!-- Stage 1: Tube placed in open die -->
+          <g transform="translate(0,30)">
+            <text x="80" y="0" text-anchor="middle" font-size="11" fill="currentColor" font-weight="600">1 · Tube placed</text>
+            <!-- Die top (with bulge cavity) -->
+            <path d="M 20 18 L 50 18 Q 80 18 80 38 L 80 50 Q 80 70 110 70 L 140 70 L 140 18 L 145 18 L 145 12 L 15 12 Z" fill="#60a5fa22" stroke="#60a5fa" stroke-width="1.2"/>
+            <!-- Die bottom (mirror) -->
+            <path d="M 20 92 L 50 92 Q 80 92 80 72 L 80 60 Q 80 40 110 40 L 140 40 L 140 92 L 145 92 L 145 98 L 15 98 Z" fill="#60a5fa22" stroke="#60a5fa" stroke-width="1.2"/>
+            <!-- Tube (straight cylinder) -->
+            <rect x="10" y="48" width="140" height="14" fill="#f472b633" stroke="#f472b6" stroke-width="1.4"/>
+            <text x="80" y="120" text-anchor="middle" font-size="9" fill="currentColor">die closed around tube; cavity has bulge profile</text>
+          </g>
+
+          <!-- Stage 2: Seal & pressurise -->
+          <g transform="translate(160,30)">
+            <text x="80" y="0" text-anchor="middle" font-size="11" fill="currentColor" font-weight="600">2 · Seal &amp; pressurise</text>
+            <!-- Same die outline -->
+            <path d="M 20 18 L 50 18 Q 80 18 80 38 L 80 50 Q 80 70 110 70 L 140 70 L 140 18 L 145 18 L 145 12 L 15 12 Z" fill="#60a5fa22" stroke="#60a5fa" stroke-width="1.2"/>
+            <path d="M 20 92 L 50 92 Q 80 92 80 72 L 80 60 Q 80 40 110 40 L 140 40 L 140 92 L 145 92 L 145 98 L 15 98 Z" fill="#60a5fa22" stroke="#60a5fa" stroke-width="1.2"/>
+            <!-- Tube -->
+            <rect x="10" y="48" width="140" height="14" fill="#f472b633" stroke="#f472b6" stroke-width="1.4"/>
+            <!-- Sealing punches enter from L and R -->
+            <rect x="-3" y="48" width="14" height="14" fill="#a78bfa55" stroke="#a78bfa" stroke-width="1.2"/>
+            <rect x="149" y="48" width="14" height="14" fill="#a78bfa55" stroke="#a78bfa" stroke-width="1.2"/>
+            <!-- water droplets (interior of tube) -->
+            <text x="80" y="58" text-anchor="middle" font-size="11" fill="#3b82f6">≈ ≈ ≈</text>
+            <!-- Pressure radial arrows pointing outward -->
+            <line x1="50" y1="55" x2="50" y2="45" stroke="#3b82f6" stroke-width="1" marker-end="url(#thfWater)"/>
+            <line x1="50" y1="55" x2="50" y2="65" stroke="#3b82f6" stroke-width="1" marker-end="url(#thfWater)"/>
+            <line x1="110" y1="55" x2="110" y2="45" stroke="#3b82f6" stroke-width="1" marker-end="url(#thfWater)"/>
+            <line x1="110" y1="55" x2="110" y2="65" stroke="#3b82f6" stroke-width="1" marker-end="url(#thfWater)"/>
+            <text x="80" y="120" text-anchor="middle" font-size="9" fill="currentColor">punches seal ends; pressure rises (low p)</text>
+          </g>
+
+          <!-- Stage 3: Free expansion + axial feed -->
+          <g transform="translate(320,30)">
+            <text x="80" y="0" text-anchor="middle" font-size="11" fill="currentColor" font-weight="600">3 · Expand + axial feed</text>
+            <path d="M 20 18 L 50 18 Q 80 18 80 38 L 80 50 Q 80 70 110 70 L 140 70 L 140 18 L 145 18 L 145 12 L 15 12 Z" fill="#60a5fa22" stroke="#60a5fa" stroke-width="1.2"/>
+            <path d="M 20 92 L 50 92 Q 80 92 80 72 L 80 60 Q 80 40 110 40 L 140 40 L 140 92 L 145 92 L 145 98 L 15 98 Z" fill="#60a5fa22" stroke="#60a5fa" stroke-width="1.2"/>
+            <!-- Tube partially expanded into cavity -->
+            <path d="M 10 48 L 60 48 Q 80 48 80 38 L 80 50 Q 80 60 100 60 L 150 60 L 150 50 Q 100 50 100 60 L 80 60 Q 80 70 80 60 L 80 72 Q 80 60 100 60 L 150 60 L 150 50 Z" fill="none"/>
+            <!-- Better: partially-bulged tube -->
+            <path d="M 10 48 L 50 48 Q 80 48 80 36 L 80 38 Q 90 38 90 48 L 140 48 L 140 62 L 90 62 Q 80 62 80 72 L 80 74 Q 80 62 50 62 L 10 62 Z" fill="#f472b633" stroke="#f472b6" stroke-width="1.4"/>
+            <rect x="-3" y="48" width="14" height="14" fill="#a78bfa55" stroke="#a78bfa" stroke-width="1.2"/>
+            <rect x="149" y="48" width="14" height="14" fill="#a78bfa55" stroke="#a78bfa" stroke-width="1.2"/>
+            <!-- Axial feed arrows -->
+            <line x1="-12" y1="55" x2="-3" y2="55" stroke="#a78bfa" stroke-width="1.4" marker-end="url(#thfPunch)"/>
+            <line x1="172" y1="55" x2="163" y2="55" stroke="#a78bfa" stroke-width="1.4" marker-end="url(#thfPunch)"/>
+            <text x="-15" y="42" font-size="8" fill="#a78bfa">F_a</text>
+            <text x="166" y="42" font-size="8" fill="#a78bfa">F_a</text>
+            <!-- water -->
+            <text x="80" y="58" text-anchor="middle" font-size="10" fill="#3b82f6">≈ ≈ ≈</text>
+            <text x="80" y="120" text-anchor="middle" font-size="9" fill="currentColor">p rises &amp; punches feed in to avoid thinning</text>
+          </g>
+
+          <!-- Stage 4: Calibration -->
+          <g transform="translate(480,30)">
+            <text x="80" y="0" text-anchor="middle" font-size="11" fill="currentColor" font-weight="600">4 · Calibration</text>
+            <path d="M 20 18 L 50 18 Q 80 18 80 38 L 80 50 Q 80 70 110 70 L 140 70 L 140 18 L 145 18 L 145 12 L 15 12 Z" fill="#60a5fa22" stroke="#60a5fa" stroke-width="1.2"/>
+            <path d="M 20 92 L 50 92 Q 80 92 80 72 L 80 60 Q 80 40 110 40 L 140 40 L 140 92 L 145 92 L 145 98 L 15 98 Z" fill="#60a5fa22" stroke="#60a5fa" stroke-width="1.2"/>
+            <!-- Tube fully expanded into bulged cavity matching die exactly -->
+            <path d="M 10 48 L 50 48 Q 80 48 80 35 L 80 35 L 110 35 Q 110 48 140 48 L 150 48 L 150 62 L 140 62 Q 110 62 110 75 L 80 75 Q 80 62 50 62 L 10 62 Z" fill="#f472b655" stroke="#f472b6" stroke-width="1.4"/>
+            <rect x="-3" y="48" width="14" height="14" fill="#a78bfa55" stroke="#a78bfa" stroke-width="1.2"/>
+            <rect x="149" y="48" width="14" height="14" fill="#a78bfa55" stroke="#a78bfa" stroke-width="1.2"/>
+            <!-- High pressure -->
+            <text x="80" y="55" text-anchor="middle" font-size="9" fill="#3b82f6" font-weight="600">p ≤ 400 MPa</text>
+            <text x="80" y="120" text-anchor="middle" font-size="9" fill="currentColor">tube fully conforms to die — final shape</text>
+          </g>
+
+          <!-- Loading-path inset (bottom) -->
+          <g transform="translate(60 175)">
+            <text x="0" y="-8" font-size="11" fill="currentColor" font-weight="600">Loading path: pressure vs axial feed</text>
+            <line x1="0" y1="0" x2="0" y2="80" stroke="currentColor"/>
+            <line x1="0" y1="80" x2="200" y2="80" stroke="currentColor"/>
+            <text x="-15" y="44" text-anchor="middle" font-size="10" fill="currentColor" transform="rotate(-90 -15 44)">internal p</text>
+            <text x="100" y="98" text-anchor="middle" font-size="10" fill="currentColor">axial feed</text>
+            <!-- L1: bursts (high p, low feed) -->
+            <path d="M 0,80 Q 30,30 60,12" fill="none" stroke="#dc2626" stroke-width="1.8"/>
+            <text x="65" y="14" font-size="9" fill="#dc2626">L₁ bursts</text>
+            <!-- L2: sound part (balanced) -->
+            <path d="M 0,80 Q 60,50 130,20" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+            <text x="135" y="22" font-size="9" fill="#16a34a">L₂ sound</text>
+            <!-- L3: dead wrinkle -->
+            <path d="M 0,80 Q 130,75 195,30" fill="none" stroke="#d97706" stroke-width="1.8"/>
+            <text x="155" y="55" font-size="9" fill="#d97706">L₃ wrinkles</text>
+          </g>
+
+          <!-- Legend on right of plot -->
+          <g transform="translate(330 200)">
+            <rect x="0" y="0" width="14" height="10" fill="#60a5fa22" stroke="#60a5fa"/>
+            <text x="20" y="9" font-size="10" fill="currentColor">Die</text>
+            <rect x="0" y="16" width="14" height="10" fill="#f472b633" stroke="#f472b6"/>
+            <text x="20" y="25" font-size="10" fill="currentColor">Tube (workpiece)</text>
+            <rect x="0" y="32" width="14" height="10" fill="#a78bfa55" stroke="#a78bfa"/>
+            <text x="20" y="41" font-size="10" fill="currentColor">Sealing / axial-feed punch</text>
+            <text x="0" y="58" font-size="10" fill="#3b82f6">≈ ≈</text>
+            <text x="20" y="58" font-size="10" fill="currentColor">Pressurised liquid</text>
+          </g>
+        </svg>
+        <div class="caption">Four THF stages (top): tube placed → ends sealed and tube pressurised → simultaneous axial feed and pressure ramp expand the tube into the cavity → high-pressure calibration locks in the final shape. Bottom-left: loading-path map. Too much pressure with too little axial feed → bursting (L₁); too much feed with too little pressure → wrinkling (L₃); the safe envelope L₂ is found by FE optimisation.</div>
+      </div>
 
       <h3>Failure modes &amp; loading-path optimisation</h3>
       <ul>
@@ -3740,7 +4168,7 @@ window.bindSlider = function(sliderId, render){
       <p class="oneline">Plastic deformation under compressive blows. No friction ⇒ uniform pressure; with friction the pressure builds an exponential "hill" — average pressure rises with a/h.</p>
       <div class="badges">
         <span class="tag highyield">⚡ HIGH-YIELD</span>
-        <span class="tag pastpaper">🎯 2022 Q3 · 2025 Q1b</span>
+        <span class="tag pastpaper">🎯 2020 Q3 · 2021 Q1 · 2021 Q2 · 2022 Q3 · 2025 Q1b</span>
       </div>
       <div class="plain-intro">
         <div class="pi-label">🌱 In plain English</div>
@@ -4012,14 +4440,133 @@ window.bindSlider = function(sliderId, render){
         <li><b>Damage mode:</b> the specimen rotates but the stress state is <em>stationary in space</em> — a material point experiences a <b>cyclic stress history</b> ⇒ <b>fatigue cracking</b> risk.</li>
       </ul>
 
-      <h3>Heading &amp; bar buckling rule (Tutorial Q3a)</h3>
+      <h3>Heading &amp; bar buckling rules — full 3 rules (2020 Q3, Tutorial Q3a)</h3>
       <div class="callout">
-        <span class="label">Buckling-of-slender-bar rules</span>
-        For heading (upsetting an unsupported bar end):
+        <span class="label">Three rules limiting upset deformation</span>
+        Heading (upsetting) compresses the unsupported end of a bar of original diameter $d_0$ and unsupported length $l_0$ to a final upset diameter $d_s$. The cause of the limit is <b>buckling of the slender bar</b>. The three rules:
+        <ol>
+          <li><b>Rule 1.</b> $l_0 \le 3 d_0$: a bar can be upset in one blow without buckling provided the unsupported length is no more than three times its diameter.</li>
+          <li><b>Rule 2.</b> If $l_0 > 3 d_0$, then the upset diameter must satisfy $d_s \le 1.5\,d_0$, and the maximum unsupported length is $l_0 \le 1\,d_0$.</li>
+          <li><b>Rule 3.</b> If the maximum upset diameter is restricted further to $d_s \le 1.25\,d_0$, then the maximum unsupported length is $l_0 \le 1.5\,d_0$.</li>
+        </ol>
+      </div>
+      <div class="callout">
+        <span class="label">Spring-die principle (2020 Q3a-iii) — to upset more bar in one stroke</span>
+        A spring-loaded die supports the bar laterally during upsetting, suppressing buckling. Two die halves are held together by a spring that compresses as the punch advances; the closing punch upsets the protruding end while the spring-die holds the rest of the bar concentric. Result: longer freestanding lengths (>3·d₀) can be headed in one stroke without lateral instability.
+      </div>
+
+      <h3>Net-shape vs conventional (flash) forging (2021 Q1, 2022 Q3)</h3>
+      <div class="callout">
+        <span class="label">Two tool philosophies, one part shape</span>
         <ul>
-          <li><b>Rule 1:</b> $l_0 \le 3\,d_0$ — limit on unsupported length to upset in one blow without buckling.</li>
-          <li><b>Rule 2:</b> If $l_0 > 3\,d_0$, then the upset diameter must satisfy $d_s \le 1.5\,d_0$.</li>
+          <li><b>Conventional (closed-die with flash).</b> Two die halves with peripheral flash gutter; oversize billet is squeezed and the excess metal escapes as flash. Surface has draft (~7°) for ejection, rounded corners and fillets to reduce die stresses, decarburised surface (forged at ~1200°C). Large machining allowance.</li>
+          <li><b>Completely-closed-die (near net-shape).</b> Top die engages the bottom die <em>before</em> deformation, fully enclosing the workpiece; tool comprises punch, counter-punch/ejector, container, plus mandrel for hollows. <b>No flash</b> (cavity sealed), <b>sharp corners</b> (separate tool components), <b>no draft</b> (powered ejection), <b>no decarburisation</b> (lower temperature ~850°C). Pre-pierced billet enables forged bores via mandrel. Minimal machining allowance.</li>
         </ul>
+      </div>
+
+      <div class="viz">
+        <svg viewBox="0 0 660 280" xmlns="http://www.w3.org/2000/svg">
+          <text x="330" y="14" text-anchor="middle" font-size="13" fill="currentColor" font-weight="600">Hollow cylinder — conventional flash forging vs near net-shape</text>
+
+          <!-- Top row: Conventional with flash -->
+          <g transform="translate(20,30)">
+            <text x="150" y="0" text-anchor="middle" font-size="11" fill="currentColor" font-weight="600">Conventional (with flash)</text>
+            <!-- Stage 1: cylindrical billet -->
+            <g transform="translate(0,12)">
+              <rect x="40" y="20" width="40" height="60" fill="#f472b633" stroke="#f472b6"/>
+              <text x="60" y="98" text-anchor="middle" font-size="9" fill="currentColor">billet</text>
+            </g>
+            <!-- Arrow -->
+            <line x1="100" y1="50" x2="115" y2="50" stroke="currentColor" stroke-width="0.8"/>
+            <!-- Stage 2: pre-form (squashed cylinder, slightly bulged) -->
+            <g transform="translate(120,12)">
+              <path d="M 25 20 Q 5 50 25 80 L 55 80 Q 75 50 55 20 Z" fill="#f472b633" stroke="#f472b6"/>
+              <text x="40" y="98" text-anchor="middle" font-size="9" fill="currentColor">pre-form</text>
+            </g>
+            <line x1="180" y1="50" x2="195" y2="50" stroke="currentColor" stroke-width="0.8"/>
+            <!-- Stage 3: blocker (rounded approximation) -->
+            <g transform="translate(200,12)">
+              <path d="M 10 30 Q 10 20 20 20 L 60 20 Q 70 20 70 30 L 70 70 Q 70 80 60 80 L 20 80 Q 10 80 10 70 Z" fill="#f472b633" stroke="#f472b6"/>
+              <circle cx="40" cy="50" r="10" fill="var(--bg)" stroke="#f472b6"/>
+              <text x="40" y="98" text-anchor="middle" font-size="9" fill="currentColor">blocker</text>
+            </g>
+            <line x1="270" y1="50" x2="285" y2="50" stroke="currentColor" stroke-width="0.8"/>
+            <!-- Stage 4: finisher with flash + draft -->
+            <g transform="translate(290,12)">
+              <!-- finished hollow with flash + tapered (draft) sides -->
+              <path d="M 8 30 L 12 20 L 32 20 L 32 30 L 50 30 L 50 20 L 70 20 L 74 30 L 74 70 L 70 80 L 50 80 L 50 70 L 32 70 L 32 80 L 12 80 L 8 70 Z" fill="#f472b333" stroke="#f472b6"/>
+              <!-- thin flash protrusions on sides -->
+              <line x1="0" y1="50" x2="8" y2="50" stroke="#dc2626" stroke-width="2"/>
+              <line x1="74" y1="50" x2="82" y2="50" stroke="#dc2626" stroke-width="2"/>
+              <text x="40" y="98" text-anchor="middle" font-size="9" fill="currentColor">finisher (with flash)</text>
+              <text x="-5" y="42" text-anchor="end" font-size="8" fill="#dc2626">flash →</text>
+            </g>
+          </g>
+          
+          <!-- Bottom row: Net-shape -->
+          <g transform="translate(20,160)">
+            <text x="150" y="0" text-anchor="middle" font-size="11" fill="currentColor" font-weight="600">Near net-shape (completely closed)</text>
+            <!-- Stage 1: pre-pierced billet -->
+            <g transform="translate(0,12)">
+              <rect x="40" y="20" width="40" height="60" fill="#f472b633" stroke="#f472b6"/>
+              <circle cx="60" cy="50" r="6" fill="var(--bg)" stroke="#f472b6"/>
+              <text x="60" y="98" text-anchor="middle" font-size="9" fill="currentColor">pre-pierced billet</text>
+            </g>
+            <line x1="100" y1="50" x2="115" y2="50" stroke="currentColor" stroke-width="0.8"/>
+            <!-- Stage 2: in completely closed die — vertical walls, no flash -->
+            <g transform="translate(120,12)">
+              <!-- die outer walls (containment) -->
+              <rect x="14" y="14" width="52" height="72" fill="none" stroke="#60a5fa" stroke-width="1" stroke-dasharray="2 2"/>
+              <!-- workpiece flush against die -->
+              <rect x="20" y="20" width="40" height="60" fill="#f472b633" stroke="#f472b6"/>
+              <circle cx="40" cy="50" r="6" fill="var(--bg)" stroke="#f472b6"/>
+              <text x="40" y="98" text-anchor="middle" font-size="9" fill="currentColor">in closed die</text>
+            </g>
+            <line x1="180" y1="50" x2="195" y2="50" stroke="currentColor" stroke-width="0.8"/>
+            <!-- Stage 3: net shape (vertical walls, sharp corners, no flash, no draft) -->
+            <g transform="translate(200,12)">
+              <rect x="20" y="20" width="40" height="60" fill="#f472b633" stroke="#f472b6"/>
+              <circle cx="40" cy="50" r="6" fill="var(--bg)" stroke="#f472b6"/>
+              <text x="40" y="98" text-anchor="middle" font-size="9" fill="currentColor">net-shape</text>
+              <text x="40" y="110" text-anchor="middle" font-size="8" fill="#16a34a">no flash · no draft · sharp</text>
+            </g>
+          </g>
+          
+        </svg>
+        <div class="caption">Top: conventional flash forging — billet → pre-form → blocker → finisher with peripheral flash and tapered (draft) walls. Bottom: completely-closed-die forging starts from a pre-pierced billet and produces vertical walls, sharp corners and zero flash in essentially one operation. Dashed blue = closed-die containment.</div>
+      </div>
+
+      <div class="callout">
+        <span class="label">Why is the net-shape force <em>lower</em> than closed-die-with-flash?</span>
+        <p>Slab method: forging pressure rises along a friction hill from the edge inward. In a <b>conventional flash die</b>, the friction hill extends across the central web <em>and</em> the peripheral flash — a continuous pressure profile over the whole projected area, with the peak at the centre, leading to high tonnage.</p>
+        <p>In a <b>completely-closed die</b> the pressure profile is <em>discontinuous</em>: the punch pressure acts only over the part shape (no flash), so the integrated force = ∫ p dA is computed over a much smaller area. Friction-hill height is also lower because there is no extended escape path. <b>Net result: significantly lower forging load for the same part.</b></p>
+      </div>
+
+      <div class="callout">
+        <span class="label">Forging vs casting vs machining (2021 Q2)</span>
+        <ul>
+          <li><b>Forged</b> components: fan blades, fan/compressor/turbine discs, fan/turbine shafts, compressor blades and guide vanes, case components. Reasons: optimum mechanical properties, good grain flow aligned with load, good utilisation of material, minimised machining.</li>
+          <li><b>Cast</b> components: turbine blades, turbine guide vanes, bearing housings, fan frame, rear frame. Reasons: near net-shape, internal features (cooling channels), single-crystal / directional crystal structure achievable, alloys often impossible to forge.</li>
+          <li><b>Crystal-structure schematics:</b> <em>Cast</em> = relatively weak; <em>machined</em> = strong along original flow lines, weak across them; <em>forged</em> = aligned grain flow following the load direction (the strongest combination).</li>
+          <li><b>Forging benefits (3+):</b> refines grain → improves nearly all mechanical properties; reduces segregation; aligned grain flow; one inspected billet validates many parts; improved metal utilisation; supports very long components.</li>
+          <li><b>Forging limitations (3+):</b> some alloys can't be forged (low ductility at forging T); shape complexity is limited by die strength; very large parts impractical; <b>not</b> the best creep performance (so turbine blades are cast, not forged); cannot make internal cavities or single-crystal structures readily.</li>
+        </ul>
+      </div>
+
+      <h3>Powder compaction — uniform-density tooling (2020 Q3b)</h3>
+      <div class="callout">
+        <span class="label">Why uniform density is hard in narrow deep sections</span>
+        <p>In powder compaction, friction between the powder and the die wall absorbs part of the punch pressure as the column travels deeper. The further from the punch face, the lower the local compaction pressure, so density falls off. In a <b>thin-walled, narrow deep tubular part</b>, the wall-area-to-volume ratio is high, so wall friction strongly retards densification.</p>
+      </div>
+      <div class="callout">
+        <span class="label">Solution: opposed-punch / floating-die tooling</span>
+        <ol>
+          <li><b>Fill the cavity</b> with powder using a feed shoe.</li>
+          <li><b>Apply opposed punches</b> (top and bottom) to compact from <em>both</em> ends simultaneously. The maximum density now sits roughly at mid-height, but the gradient on each half is shorter than a single-ended press.</li>
+          <li><b>Use a floating die</b> (die not fixed to the press frame; supported on springs or hydraulics). As the top punch descends, friction drags the die downward — the die effectively moves with the powder mid-plane, giving an even more uniform density distribution.</li>
+          <li><b>Eject</b> using one of the punches.</li>
+        </ol>
+        <p class="small">For very long tubes, a multi-stage approach (transfer-and-recompact) is sometimes used to compound the effect.</p>
       </div>
 
       <div class="callout trap">
@@ -5020,6 +5567,134 @@ window.bindSlider = function(sliderId, render){
       </div>
 
       <h3>Gas-turbine engine — alloy &amp; process selection (2025 Q5d · 2024 Q5a–b · 2020 Q4b · 2022 Q4)</h3>
+
+      <div class="viz">
+        <svg viewBox="0 0 660 270" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="gtTemp" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#3b82f6" stop-opacity="0.30"/>
+              <stop offset="0.30" stop-color="#22c55e" stop-opacity="0.30"/>
+              <stop offset="0.55" stop-color="#fb923c" stop-opacity="0.45"/>
+              <stop offset="0.78" stop-color="#dc2626" stop-opacity="0.55"/>
+              <stop offset="1.00" stop-color="#fb923c" stop-opacity="0.40"/>
+            </linearGradient>
+          </defs>
+
+          <text x="330" y="14" text-anchor="middle" font-size="13" fill="currentColor" font-weight="600">Gas-turbine engine — alloy choice tracks the temperature gradient</text>
+
+          <!-- Engine body silhouette: narrows then widens -->
+          <!-- top profile -->
+          <path d="M 30 90 L 90 90 L 90 75 L 270 75 L 270 60 L 460 60 L 460 90 L 600 90 L 600 100 L 30 100 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+          <!-- mirror bottom -->
+          <path d="M 30 180 L 90 180 L 90 195 L 270 195 L 270 210 L 460 210 L 460 180 L 600 180 L 600 170 L 30 170 Z" fill="none" stroke="currentColor" stroke-width="1"/>
+          <!-- Centreline shaft -->
+          <line x1="30" y1="135" x2="600" y2="135" stroke="currentColor" stroke-dasharray="4 3" stroke-width="0.7"/>
+
+          <!-- Background temperature wash (axial) -->
+          <rect x="30" y="100" width="570" height="70" fill="url(#gtTemp)"/>
+
+          <!-- Section dividers (vertical lines) -->
+          <line x1="90" y1="60" x2="90" y2="210" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.4"/>
+          <line x1="160" y1="60" x2="160" y2="210" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.4"/>
+          <line x1="270" y1="60" x2="270" y2="210" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.4"/>
+          <line x1="340" y1="60" x2="340" y2="210" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.4"/>
+          <line x1="460" y1="60" x2="460" y2="210" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.4"/>
+          <line x1="540" y1="60" x2="540" y2="210" stroke="currentColor" stroke-width="0.5" stroke-opacity="0.4"/>
+
+          <!-- Compressor blades (LP) -->
+          <g transform="translate(95 110)">
+            <line x1="0" y1="0" x2="0" y2="50" stroke="#7ee0a1" stroke-width="2"/>
+            <line x1="15" y1="0" x2="15" y2="50" stroke="#7ee0a1" stroke-width="2"/>
+            <line x1="30" y1="0" x2="30" y2="50" stroke="#7ee0a1" stroke-width="2"/>
+            <line x1="45" y1="0" x2="45" y2="50" stroke="#7ee0a1" stroke-width="2"/>
+          </g>
+          <!-- Compressor blades (HP) — shorter -->
+          <g transform="translate(165 122)">
+            <line x1="0" y1="0" x2="0" y2="26" stroke="#7ee0a1" stroke-width="2"/>
+            <line x1="14" y1="0" x2="14" y2="26" stroke="#7ee0a1" stroke-width="2"/>
+            <line x1="28" y1="0" x2="28" y2="26" stroke="#7ee0a1" stroke-width="2"/>
+            <line x1="42" y1="0" x2="42" y2="26" stroke="#7ee0a1" stroke-width="2"/>
+            <line x1="56" y1="0" x2="56" y2="26" stroke="#7ee0a1" stroke-width="2"/>
+            <line x1="70" y1="0" x2="70" y2="26" stroke="#7ee0a1" stroke-width="2"/>
+            <line x1="84" y1="0" x2="84" y2="26" stroke="#7ee0a1" stroke-width="2"/>
+          </g>
+          <!-- Combustor (chamber bulge) -->
+          <ellipse cx="305" cy="135" rx="32" ry="22" fill="#fb923c44" stroke="#fb923c" stroke-width="1.4"/>
+          <text x="305" y="139" text-anchor="middle" font-size="9" fill="#fb923c" font-weight="600">⌖</text>
+          <!-- Turbine blades (HP) -->
+          <g transform="translate(345 124)">
+            <line x1="0" y1="0" x2="0" y2="22" stroke="#dc2626" stroke-width="2"/>
+            <line x1="14" y1="0" x2="14" y2="22" stroke="#dc2626" stroke-width="2"/>
+            <line x1="28" y1="0" x2="28" y2="22" stroke="#dc2626" stroke-width="2"/>
+            <line x1="42" y1="0" x2="42" y2="22" stroke="#dc2626" stroke-width="2"/>
+          </g>
+          <!-- Turbine blades (LP) — longer (gas expanded) -->
+          <g transform="translate(465 100)">
+            <line x1="0" y1="0" x2="0" y2="70" stroke="#dc2626" stroke-width="2"/>
+            <line x1="18" y1="0" x2="18" y2="70" stroke="#dc2626" stroke-width="2"/>
+            <line x1="36" y1="0" x2="36" y2="70" stroke="#dc2626" stroke-width="2"/>
+            <line x1="54" y1="0" x2="54" y2="70" stroke="#dc2626" stroke-width="2"/>
+          </g>
+          <!-- Fan (large, leftmost) -->
+          <g transform="translate(40 90)">
+            <line x1="0" y1="0" x2="0" y2="80" stroke="#60a5fa" stroke-width="2.4"/>
+            <line x1="12" y1="0" x2="12" y2="80" stroke="#60a5fa" stroke-width="2.4"/>
+            <line x1="24" y1="0" x2="24" y2="80" stroke="#60a5fa" stroke-width="2.4"/>
+            <line x1="36" y1="0" x2="36" y2="80" stroke="#60a5fa" stroke-width="2.4"/>
+          </g>
+          <!-- Nozzle (rightmost) -->
+          <path d="M 600 100 L 640 90 L 640 180 L 600 170 Z" fill="#dc262633" stroke="#dc2626" stroke-width="1.2"/>
+
+          <!-- Section labels (above) -->
+          <g font-size="9" fill="currentColor" text-anchor="middle">
+            <text x="60"  y="50">Fan</text>
+            <text x="125" y="50">LP comp.</text>
+            <text x="215" y="50">HP comp.</text>
+            <text x="305" y="50">Combustor</text>
+            <text x="367" y="50">HP turb.</text>
+            <text x="500" y="50">LP turb.</text>
+            <text x="620" y="50">Nozzle</text>
+          </g>
+
+          <!-- Approx temperatures -->
+          <g font-size="8.5" fill="currentColor" opacity="0.7" text-anchor="middle">
+            <text x="60" y="225">~50 °C</text>
+            <text x="125" y="225">200 °C</text>
+            <text x="215" y="225">600 °C</text>
+            <text x="305" y="225">~1500 °C</text>
+            <text x="367" y="225">~1100 °C</text>
+            <text x="500" y="225">~700 °C</text>
+            <text x="620" y="225">~600 °C</text>
+          </g>
+
+          <!-- Alloy callouts (below) -->
+          <g font-size="9" fill="currentColor" text-anchor="middle">
+            <text x="60"  y="248" fill="#60a5fa" font-weight="600">Ti alloy</text>
+            <text x="125" y="248" fill="#60a5fa" font-weight="600">Ti alloy</text>
+            <text x="215" y="248" fill="#60a5fa" font-weight="600">Ti → Ni</text>
+            <text x="305" y="248" fill="#fb923c" font-weight="600">Ni / Co sheet</text>
+            <text x="367" y="248" fill="#dc2626" font-weight="600">Ni superalloy</text>
+            <text x="500" y="248" fill="#dc2626" font-weight="600">Ni superalloy</text>
+            <text x="620" y="248" fill="#dc2626" font-weight="600">Ni / Co cast</text>
+          </g>
+          <g font-size="8" fill="currentColor" opacity="0.65" text-anchor="middle">
+            <text x="60"  y="262">SPF + DB</text>
+            <text x="125" y="262">forging</text>
+            <text x="215" y="262">forging</text>
+            <text x="305" y="262">stamp + weld</text>
+            <text x="367" y="262">SX cast + coat</text>
+            <text x="500" y="262">SX cast / forge</text>
+            <text x="620" y="262">cast + coat</text>
+          </g>
+
+          <!-- Gas flow arrow -->
+          <line x1="30" y1="35" x2="600" y2="35" stroke="currentColor" stroke-width="0.8" opacity="0.4" stroke-dasharray="4 3"/>
+          <text x="30" y="30" font-size="9" fill="currentColor" opacity="0.65">cool intake</text>
+          <text x="600" y="30" font-size="9" fill="currentColor" opacity="0.65" text-anchor="end">hot exhaust →</text>
+        </svg>
+        <div class="caption">Schematic axial cross-section. Temperature climbs to ~1500 °C in the combustor, then cools as gas expands through the turbines. Alloy choice tracks T: cool front end → Ti (low density); combustor → Ni/Co sheet (oxidation); HP turbine → single-crystal Ni superalloy with thermal-barrier coatings. The HP shaft sees both moderate T and very high stress, so wrought Ni superalloys (Waspaloy, Inconel 718) are forged into discs.</div>
+      </div>
+
       <p>The most consistent six-component table — every alloy + manufacturing process + the property reason. Memorise this verbatim.</p>
       <div class="scroll-x">
       <table>
@@ -5061,6 +5736,80 @@ window.bindSlider = function(sliderId, render){
       </div>
 
       <h3>Worked example · 2022 Q4(d): Waspaloy at 350 MPa, 600 °C</h3>
+
+      <div class="viz">
+        <svg viewBox="0 0 580 320" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="lmarr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+          </defs>
+          <text x="290" y="14" text-anchor="middle" font-size="13" fill="currentColor" font-weight="600">Larson-Miller master curves — read P_LM at design stress, solve for t_r</text>
+
+          <!-- Axes -->
+          <line x1="70" y1="40" x2="70" y2="265" stroke="currentColor"/>
+          <line x1="70" y1="265" x2="510" y2="265" stroke="currentColor"/>
+          <text x="40" y="155" font-size="11" fill="currentColor" transform="rotate(-90 40 155)" text-anchor="middle">stress σ (MPa)</text>
+          <text x="290" y="295" text-anchor="middle" font-size="11" fill="currentColor">P_LM = T·(20 + log₁₀ t_r)  [×10³]</text>
+
+          <!-- Y axis ticks (stress) -->
+          <g font-size="9" fill="currentColor" text-anchor="end">
+            <line x1="65" y1="55"  x2="70" y2="55"/>  <text x="62" y="59">1000</text>
+            <line x1="65" y1="100" x2="70" y2="100"/> <text x="62" y="104">700</text>
+            <line x1="65" y1="145" x2="70" y2="145"/> <text x="62" y="149">500</text>
+            <line x1="65" y1="180" x2="70" y2="180"/> <text x="62" y="184">350</text>
+            <line x1="65" y1="220" x2="70" y2="220"/> <text x="62" y="224">200</text>
+            <line x1="65" y1="265" x2="70" y2="265"/> <text x="62" y="268">100</text>
+          </g>
+          <!-- Gridlines (light, horizontal) -->
+          <g stroke="currentColor" stroke-opacity="0.12" stroke-dasharray="2 3">
+            <line x1="70" y1="55"  x2="510" y2="55"/>
+            <line x1="70" y1="100" x2="510" y2="100"/>
+            <line x1="70" y1="145" x2="510" y2="145"/>
+            <line x1="70" y1="220" x2="510" y2="220"/>
+          </g>
+
+          <!-- X axis ticks (P_LM in thousands) -->
+          <g font-size="9" fill="currentColor" text-anchor="middle">
+            <line x1="100" y1="265" x2="100" y2="270"/> <text x="100" y="280">17</text>
+            <line x1="180" y1="265" x2="180" y2="270"/> <text x="180" y="280">19</text>
+            <line x1="260" y1="265" x2="260" y2="270"/> <text x="260" y="280">21</text>
+            <line x1="340" y1="265" x2="340" y2="270"/> <text x="340" y="280">23</text>
+            <line x1="420" y1="265" x2="420" y2="270"/> <text x="420" y="280">25</text>
+            <line x1="500" y1="265" x2="500" y2="270"/> <text x="500" y="280">27</text>
+          </g>
+
+          <!-- Three example master curves: lower P_LM at left for cheaper alloys -->
+          <!-- Inconel 718 (lowest creep performance — leftmost curve) -->
+          <path d="M 80 80 Q 130 105 180 130 Q 230 160 280 200 Q 320 235 360 260" fill="none" stroke="#a78bfa" stroke-width="2.2"/>
+          <text x="170" y="100" font-size="10" fill="#a78bfa" font-weight="600">Inconel 718</text>
+
+          <!-- Waspaloy (middle, ~600°C @ 350MPa → P≈22,100 → x = 70 + (22.1-15)*40 = 70 + 284 = 354 ... but axis is 17-27, so 22.1 maps to 70 + (22.1-15)/12 * 440 = 70 + 261 ≈ 331 -->
+          <!-- Map: P_LM=15 -> x=70; P_LM=27 -> x=510, span=440. x = 70 + (P-15)*440/12 = 70 + (P-15)*36.67 -->
+          <!-- @ P=22.1, x = 70 + 7.1*36.67 = 70 + 260 = 330. Hit at y=180 (350 MPa). -->
+          <path d="M 100 70 Q 160 95 220 130 Q 280 165 330 180 Q 380 215 430 260" fill="none" stroke="#fb923c" stroke-width="2.6"/>
+          <text x="220" y="125" font-size="10" fill="#fb923c" font-weight="600">Waspaloy</text>
+
+          <!-- CMSX-4 / RR3000 (rightmost — best creep) -->
+          <path d="M 140 60 Q 220 95 290 135 Q 360 175 420 210 Q 460 240 490 260" fill="none" stroke="#dc2626" stroke-width="2.6"/>
+          <text x="370" y="160" font-size="10" fill="#dc2626" font-weight="600">CMSX-4 (single crystal)</text>
+
+          <!-- Highlight: 350 MPa horizontal line, intersection with Waspaloy at P≈22.1 -->
+          <line x1="70" y1="180" x2="330" y2="180" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <line x1="330" y1="180" x2="330" y2="265" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <circle cx="330" cy="180" r="4" fill="#16a34a"/>
+          <text x="335" y="172" font-size="10" fill="#16a34a" font-weight="600">σ=350 MPa</text>
+          <text x="335" y="185" font-size="9" fill="#16a34a">P_LM ≈ 22,100</text>
+
+          <!-- arrow showing read-off direction -->
+          <text x="80" y="172" font-size="9" fill="#16a34a" opacity="0.85">design σ →</text>
+
+          <!-- Caption box bottom -->
+          <g transform="translate(70 30)">
+            <text x="0" y="0" font-size="10" fill="currentColor" font-style="italic">at higher stress curves run higher (read top)</text>
+          </g>
+        </svg>
+        <div class="caption">Master curves are alloy-specific. To use: enter at the design stress σ (left axis), read across to the alloy curve, drop down to find P<sub>LM</sub>. Then with T (in K!) solve t<sub>r</sub> = 10<sup>(P_LM/T − 20)</sup>. The example below traces this for Waspaloy at 350 MPa, 600 °C → P<sub>LM</sub> ≈ 22,100 ⇒ t<sub>r</sub> ≈ 2.07×10⁵ h. The gap between curves at any fixed stress is creep performance: CMSX-4 (single crystal) sits well to the right of Waspaloy and Inconel 718.</div>
+      </div>
+
       <div class="callout example">
         <span class="label">Past paper · 2022 Q4(d) — verbatim solution</span>
         <ol>
@@ -5125,6 +5874,206 @@ window.bindSlider = function(sliderId, render){
       </div>
     </section>
 
+<section class="topic" id="c-systems">
+      <div class="topic-head">
+        <h2>25 · Systems engineering — Form, Function, Operand</h2>
+        <label class="rev-toggle" data-rev="systems"><span class="plain">Mark revised</span><span class="tick">✓ Revised</span></label>
+      </div>
+      <p class="oneline">A whole question every recent year. Memorise the two definitions, the four-level vehicle development hierarchy, and the architectural-decision filter for the skateboard.</p>
+      <div class="badges">
+        <span class="tag highyield">⚡ HIGH-YIELD</span>
+        <span class="tag pastpaper">🎯 2024 Q4 (20%) · 2025 Q4 (20%)</span>
+      </div>
+      <div class="plain-intro">
+        <div class="pi-label">🌱 In plain English</div>
+        <p>A "system" (a car, a jet, a B-pillar) has two halves: <b>Form</b> = the physical objects + how they are arranged; <b>Function</b> = what the system does, expressed as a process acting on an operand. Cars transport people. Jets fly cargo. Press shops stamp blanks. The job of <b>systems engineering</b> is to break that down top-down — vehicle requirements first, then systems, then sub-systems, then components — so that nothing is forgotten and every part traces back to a customer requirement.</p>
+        <p class="pi-exam"><b>Exam focus:</b> 2024 Q4 and 2025 Q4 are <b>identical patterns</b>, just different examples. Memorise the verbatim definitions of Form and Function (1-2% each, free marks). For the four-level hierarchy, list three tasks per level (2025 Q4a). For multiple-choice on architectural decisions / form properties / operands, the correct answers are <b>almost always two letters</b> — explain each pick with one sentence about <em>categorical / connected / sensitive</em> (decisions) or <em>locational state change</em> (operands).</p>
+      </div>
+
+
+      <h3>The two core definitions — verbatim (memorise word-for-word)</h3>
+      <div class="callout def">
+        <div class="callout-head">
+          <span class="label">Definition · Form</span>
+          <span class="tag memorise-solid">📕 NOT IN BOOKLET — MEMORISE</span>
+        </div>
+        "Form is the <b>physical and informational embodiment</b> of a system."
+        <div class="small">In other words: form = the objects (and arrangement of objects) that physically exist, plus the data/information that travels with them. A jet engine's blades, discs, casings AND the FADEC controller code are all "form".</div>
+      </div>
+
+      <div class="callout def">
+        <div class="callout-head">
+          <span class="label">Definition · Function</span>
+          <span class="tag memorise-solid">📕 NOT IN BOOKLET — MEMORISE</span>
+        </div>
+        "Function is <b>what the system does</b> and is expressed as <b>process and operand</b>."
+        <div class="small">Function = (verb) acting on (noun whose state changes). E.g. flying transports passengers. Cutting separates a workpiece. Stamping forms a blank.</div>
+      </div>
+
+      <h3>Operands — what gets transformed (2024 Q4c · BA flight example)</h3>
+      <div class="callout">
+        <span class="label">Operand vs form — the BA London → New York flight</span>
+        <p>An <b>operand</b> is the thing whose state changes when the function runs. A <b>form</b> is something that <em>enables</em> the function but isn't itself transformed in a value-delivering way.</p>
+        <p><b>Externally-delivered functions</b> are the ones the customer pays for — for an airline, that's transportation. So the operands are whatever <em>changes locational state</em> as a result of flying.</p>
+        <ul>
+          <li>✅ <b>B — 150 customer passengers</b>: locational state changes (London → New York) — that's the function value.</li>
+          <li>✅ <b>F — Cargo in the hold</b>: also transported between locations, paid service.</li>
+          <li>❌ <b>A — Mechanic on the ground</b>: form, not moved by the function.</li>
+          <li>❌ <b>C — Airbus A320</b>: form (the vehicle that <em>enables</em> the function).</li>
+          <li>❌ <b>D — Pilots</b>: form. Even though they physically move, that's incidental — they enable the function.</li>
+          <li>❌ <b>E — Flight attendants</b>: form for the same reason.</li>
+        </ul>
+        <p class="small"><b>Mark scheme rule of thumb:</b> if removing X means the function fails, X is form. If X is what the function delivers value to/upon, X is the operand.</p>
+      </div>
+
+      <h3>Architectural decisions — the three filters (2024 Q4d, 2025 Q4d · skateboard)</h3>
+      <div class="callout">
+        <span class="label">A decision is "architectural" if it is categorical, highly connected, AND sensitive</span>
+        <p>Three independent tests:</p>
+        <ol>
+          <li><b>Categorical.</b> Discrete choices, not continuous tuning. ("Wood vs aluminium vs composite" is categorical; "exactly 7.3 mm thick" is not.)</li>
+          <li><b>Highly connected.</b> Constrains many other downstream decisions. (Board material → bearing fits, weight, deck shape, wheel choice…)</li>
+          <li><b>Sensitive.</b> Strongly drives system performance — small change in this decision → large change in performance.</li>
+        </ol>
+        <p>A decision must score well on <b>all three</b> to count as architectural.</p>
+      </div>
+
+      <div class="callout example">
+        <span class="label">Skateboard worked example — A and C are architectural; B and D are not</span>
+        <p>From 2024 Q4d / 2025 Q4d:</p>
+        <ul>
+          <li>✅ <b>A — Board material strength.</b> Categorical (wood vs aluminium vs composite). Highly connected: drives bearing fit, weight, deflection, wheel mounting, durability — almost everything else. Sensitive: directly sets the board rigidity → controllability and feel.</li>
+          <li>❌ <b>B — Wheel bearing manufacturer.</b> Several near-equivalent options at similar cost / performance. Easily switched mid-design. Not highly connected; not very sensitive.</li>
+          <li>✅ <b>C — Maximum lean angle.</b> Not categorical (continuous values 5°, 6°, 7°…) <em>but</em> very highly connected (sets wheel diameter, deck height, truck geometry, …) and very sensitive (more lean = sharper turns, very different ride feel). Counts as architectural by the connected + sensitive criteria.</li>
+          <li>❌ <b>D — Top surface coating thickness (or colour).</b> Easily changed. Not connected to other decisions, not sensitive — pure cosmetic.</li>
+        </ul>
+        <p class="small"><b>Two-letter answer:</b> "AC" with a one-sentence justification each = full marks.</p>
+      </div>
+
+      <h3>Properties of Form — the three statements (2024 Q4e, 2025 Q4e)</h3>
+      <div class="callout">
+        <span class="label">Which apply to Form? Answer: A and C</span>
+        <ul>
+          <li>✅ <b>A — Form can be modelled as objects of form, plus the formal structure among them.</b> True by definition: form is "physical and informational embodiment" → objects + relationships.</li>
+          <li>❌ <b>B — Form alone can predict emergence.</b> <b>FALSE.</b> Emergence is a property of the <em>functional</em> domain — function on operand produces emergent behaviour. Form alone (the parts on a table) cannot predict what the assembled system will do.</li>
+          <li>✅ <b>C — Form can be decomposed into smaller entities of form, which in turn aggregate into larger entities of form.</b> True — hierarchical decomposition is the central tool of systems engineering.</li>
+        </ul>
+        <p class="small"><b>Why B is the trap:</b> students assume "if I list every part, I can predict what the car will do". You cannot — emergence comes from form + function + operand together.</p>
+      </div>
+
+      <h3>Top-down functional design — vehicle development (2025 Q4a)</h3>
+      <div class="viz">
+        <svg viewBox="0 0 660 360" xmlns="http://www.w3.org/2000/svg">
+          <text x="330" y="14" text-anchor="middle" font-size="13" fill="currentColor" font-weight="600">Vehicle development hierarchy — four levels, each with three tasks</text>
+
+          <!-- Pyramid / cascade -->
+          <!-- Level 1: Vehicle specs & requirements (widest) -->
+          <g transform="translate(80,32)">
+            <rect x="0" y="0" width="500" height="60" fill="#dc262633" stroke="#dc2626" stroke-width="1.5" rx="4"/>
+            <text x="14" y="20" font-size="11" fill="#dc2626" font-weight="700">Level 1 — Vehicle specs &amp; requirements</text>
+            <text x="14" y="36" font-size="9.5" fill="currentColor">1. Solution-neutral problem statement (what does the customer need?)</text>
+            <text x="14" y="48" font-size="9.5" fill="currentColor">2. Concept development — Form (objects + structure) and Function</text>
+            <text x="14" y="60" font-size="9.5" fill="currentColor">3. Architecture selection (family of products)</text>
+          </g>
+
+          <!-- arrow down -->
+          <line x1="330" y1="92" x2="330" y2="105" stroke="currentColor" marker-end="url(#sysarr1)"/>
+
+          <!-- Level 2: System level (slightly narrower) -->
+          <g transform="translate(110,108)">
+            <rect x="0" y="0" width="440" height="60" fill="#fb923c33" stroke="#fb923c" stroke-width="1.5" rx="4"/>
+            <text x="14" y="20" font-size="11" fill="#fb923c" font-weight="700">Level 2 — System level</text>
+            <text x="14" y="36" font-size="9.5" fill="currentColor">1. Functional analysis (what must each system do?)</text>
+            <text x="14" y="48" font-size="9.5" fill="currentColor">2. System development</text>
+            <text x="14" y="60" font-size="9.5" fill="currentColor">3. Form decomposition of system (level 2 sub-forms)</text>
+          </g>
+
+          <line x1="330" y1="170" x2="330" y2="183" stroke="currentColor" marker-end="url(#sysarr1)"/>
+
+          <!-- Level 3: Sub-system level -->
+          <g transform="translate(140,186)">
+            <rect x="0" y="0" width="380" height="60" fill="#16a34a33" stroke="#16a34a" stroke-width="1.5" rx="4"/>
+            <text x="14" y="20" font-size="11" fill="#16a34a" font-weight="700">Level 3 — Sub-system level</text>
+            <text x="14" y="36" font-size="9.5" fill="currentColor">1. Functional analysis (sub-system level)</text>
+            <text x="14" y="48" font-size="9.5" fill="currentColor">2. Sub-system development</text>
+            <text x="14" y="60" font-size="9.5" fill="currentColor">3. Form decomposition to components (level 3)</text>
+          </g>
+
+          <line x1="330" y1="248" x2="330" y2="261" stroke="currentColor" marker-end="url(#sysarr1)"/>
+
+          <!-- Level 4: Component level -->
+          <g transform="translate(170,264)">
+            <rect x="0" y="0" width="320" height="40" fill="#a78bfa33" stroke="#a78bfa" stroke-width="1.5" rx="4"/>
+            <text x="14" y="20" font-size="11" fill="#a78bfa" font-weight="700">Level 4 — Component level</text>
+            <text x="14" y="34" font-size="9.5" fill="currentColor">Component development (the only task)</text>
+          </g>
+
+          <!-- Side annotation: increasing detail / decreasing scope -->
+          <g transform="translate(20,160)">
+            <line x1="20" y1="0" x2="20" y2="120" stroke="currentColor" stroke-opacity="0.5" stroke-width="0.8" marker-end="url(#sysarr1)"/>
+            <text x="0" y="60" font-size="9" fill="currentColor" opacity="0.7" transform="rotate(-90 0 60)" text-anchor="middle">decomposition</text>
+          </g>
+
+          <!-- Concrete vehicle example callouts -->
+          <g transform="translate(40,322)">
+            <text x="0" y="0" font-size="9" fill="currentColor" opacity="0.75"><tspan font-weight="600">Example:</tspan> Vehicle ⇨ Powertrain ⇨ Engine ⇨ Cylinder head bolt</text>
+          </g>
+
+          <defs>
+            <marker id="sysarr1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+          </defs>
+        </svg>
+        <div class="caption">The four levels of top-down vehicle functional design. At each level (1-3), the tasks follow the same pattern: <em>analyse function → develop form → decompose</em>. Only the component level (4) is a single task. Each level inherits requirements from the level above and pushes form decomposition to the level below.</div>
+      </div>
+
+      <h3>Why systems engineering matters in MPT — the manufacturing link</h3>
+      <div class="callout">
+        <span class="label">Connection to the rest of the syllabus</span>
+        <p>Manufacturing decisions (forging vs casting vs machining; 22MnB5 vs AA6111-T6; partial heating vs partial quenching) are <b>not</b> made in isolation. They sit inside an architectural decision tree:</p>
+        <ul>
+          <li><b>Vehicle req.</b>: side-impact intrusion limit + crumple zone target.</li>
+          <li><b>System (BIW)</b>: B-pillar must survive 50 km/h side-pole impact AND collapse in lower section.</li>
+          <li><b>Sub-system (B-pillar)</b>: tailored strength — 1500 MPa upper, 600 MPa lower (single part).</li>
+          <li><b>Component</b>: 22MnB5 + AlSi coat, hot-stamped with partial-heating tooling (§20).</li>
+        </ul>
+        <p>The B-pillar example is essentially the connection between Q2 (manufacturing) and Q4 (systems) on every recent paper.</p>
+      </div>
+
+      <div class="callout trap">
+        <span class="label">⚠️ Watch out</span>
+        <ul>
+          <li><b>Don't conflate form with operand.</b> The plane (form) is not transported. The passengers (operand) are. Form enables; operand is acted upon.</li>
+          <li><b>"Form alone predicts emergence" is FALSE.</b> Always wrong on multiple choice. Emergence needs form + function + operand.</li>
+          <li><b>Architectural ≠ "important".</b> A wheel-bearing-manufacturer choice is important commercially but not architectural. Apply the three filters (categorical, connected, sensitive) explicitly.</li>
+          <li><b>"Lean angle is not categorical" is a trap.</b> It still counts as architectural because of the connected + sensitive tests. Two of three is enough — but explain which two.</li>
+          <li><b>Verbatim definitions get verbatim marks.</b> Don't paraphrase Form/Function — quote them exactly as the lecture has them.</li>
+          <li><b>Don't list the same task twice across levels.</b> "Functional analysis" appears at Level 2 and Level 3 but at different scope — make that clear.</li>
+        </ul>
+      </div>
+
+      <div class="callout recap">
+        <span class="label">30-second recap</span>
+        Form = "physical and informational embodiment of a system". Function = "what the system does, expressed as process and operand". Operand = thing whose state changes (passengers, cargo). Architectural decision passes 3 filters: categorical + highly connected + sensitive (skateboard: A board material + C max lean angle, NOT B bearing or D coating). Form properties: A objects+structure ✓, B emergence ✗, C decomposable ✓. Vehicle dev = 4 levels (specs/req → system → sub-system → component); each top three has 3 tasks (functional analysis, development, form decomposition).
+      </div>
+    
+      <div class="cross-nav cross-nav-end">
+        
+        <div class="cn-left">
+          <div class="cn-eyebrow">YOU FINISHED THE THEORY</div>
+          <div class="cn-title">Now practise — Systems engineering</div>
+          <div class="cn-sub">2024 Q4 + 2025 Q4 = 40 marks. Drill the multiple-choice patterns.</div>
+        </div>
+        <a class="cn-button" href="javascript:void(0)" onclick="gotoSection('practice','s25')">📝 Open practice <span class="arr">→</span></a>
+      
+        <div class="cn-bottom-row">
+          <button class="cn-mark-btn" data-mark="crash" data-key="systems" onclick="markFromButton(this)">
+            <span class="plain">✓ Mark chapter as read</span>
+            <span class="tick">✓ Read — undo</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
 <section class="topic" id="revision-card">
       <div class="topic-head">
         <h2>📋 Reference · Exam-day revision card</h2>
@@ -5160,6 +6109,7 @@ window.bindSlider = function(sliderId, render){
           <tr><td>22</td><td>FE — IHTC &amp; friction</td><td>IHTC = $h_g+h_c$, plateaus ≈ <b>3000 W/m²K</b> at high pressure. Low IHTC ⇒ soft regions ⇒ failed part. Friction-factor $f=mk$ for hot.</td></tr>
           <tr><td>23</td><td>Digitisation &amp; OEE</td><td>$\mathrm{OEE}=A\times P\times Q$. Typical hot-stamping line ~ <b>74.5%</b>. Four benefits: efficiency · monitoring · quality · cost.</td></tr>
           <tr><td>24</td><td>Ni superalloys &amp; gas-turbine alloys</td><td>5 strengthening: solution / interstitial / dispersion / age (γ′) / work. HT = solution → quench → age. <b>Sub-solvus</b> = fine grain = strength; <b>super-solvus</b> = coarse grain = creep. Larson-Miller $P=T(20+\log t_r)$, $T$ in <b>K</b>.</td></tr>
+          <tr><td>25</td><td>Systems engineering</td><td><b>Form</b> = physical + informational embodiment. <b>Function</b> = process acting on operand. Skateboard archi: <b>AC</b> (board material + max lean angle). Form properties: <b>AC</b> (B emergence is FALSE). Vehicle hierarchy: 4 levels, top 3 each have functional analysis · development · form decomposition.</td></tr>
         </tbody>
       </table>
 
@@ -6350,7 +7300,54 @@ window.bindSlider = function(sliderId, render){
           </div>
         </details>
       </div>
-    
+
+      <details class="qbox">
+        <summary>
+          <span class="qid">2020 Q5b · 2025 Q3b — welded blank tensile force (14% — full procedure)</span>
+          <span class="qtag">High-yield</span>
+        </summary>
+        <div class="qhead"><b>A uniaxial tensile test of a welded blank.</b> Gauge length 80 mm, width 12 mm. Parent material flow stress $\sigma=K_1\varepsilon^n$ with $K_1=300$ MPa, $n=1$, thickness 1.5 mm. Weld zone $\sigma=K_2\varepsilon^n$ with $K_2=150$ MPa, $n=1$, thickness 1.6 mm. Weld length 4 mm, centred. <b>Calculate the tensile force at an elongation of 88 mm (no necking).</b></div>
+
+        <div class="answer-box">
+          <span class="ans-label">📝 Verbatim full solution (~190 N)</span>
+
+          <p><b>Identify zones.</b> A = parent (uniaxial tension): $\beta_A = -0.5$, $\alpha_A = 0$. B = weld (different α, β to be solved).</p>
+
+          <p><b>Compatibility (no necking, transverse strain matches across the weld interface):</b></p>
+          $$ \varepsilon_{2B} = \varepsilon_{2A} = -0.5\,\varepsilon_{1A} \;\Rightarrow\; \varepsilon_{1B} = \frac{-0.5\,\varepsilon_{1A}}{\beta_B} $$
+
+          <p><b>Force equilibrium across the weld interface:</b></p>
+          $$ \sigma_{1A}\,t_A = \sigma_{1B}\,t_B \;\Rightarrow\; \sigma_{1B}=\sigma_{1A}\,\tfrac{t_A}{t_B} $$
+          $$ \bar\sigma_B=\sigma_{1A}\,\tfrac{t_A}{t_B}\sqrt{1-\alpha_B+\alpha_B^{\,2}} $$
+
+          <p><b>Effective strain in each zone:</b> $\bar\varepsilon = \tfrac{2}{\sqrt 3}\sqrt{1+\beta+\beta^{\,2}}\,\varepsilon_1$. With $n=1$, the constitutive law is linear: $\bar\sigma_A=K_1\bar\varepsilon_A$ and $\bar\sigma_B=K_2\bar\varepsilon_B$.</p>
+
+          <p>For zone A (uniaxial): $\sigma_{1A} = \bar\sigma_A = K_1\,\varepsilon_{1A}\cdot\tfrac{2}{\sqrt 3}\sqrt{0.75}=K_1\varepsilon_{1A}=300\,\varepsilon_{1A}$ (the prefactor evaluates to 1 at $\beta_A=-0.5$).</p>
+
+          <p><b>Solve for β_B by combining all four:</b></p>
+          $$ -2\beta_B\sqrt 3\,\frac{t_A}{t_B}\sqrt{1-\alpha_B+\alpha_B^{\,2}} = \sqrt{1+\beta_B+\beta_B^{\,2}} $$
+          $$ \alpha_B = \frac{2\beta_B+1}{2+\beta_B} $$
+          <p>Substituting $t_A/t_B = 1.5/1.6$, $K_1/K_2 = 300/150 = 2$ → numerical solve gives:</p>
+          $$ \boxed{\beta_B = -0.3,\quad \alpha_B = 0.24} $$
+
+          <p><b>Find ε_{1A} from the gauge-length compatibility:</b></p>
+          $$ \varepsilon_t = \ln\!\left(\frac{L}{L_0}\right) = \ln\!\left(\frac{88}{80}\right) = 0.0953 $$
+          $$ \varepsilon_t = \varepsilon_{1A}+\varepsilon_{1B} = \varepsilon_{1A}\Bigl(1 - \tfrac{0.5}{\beta_B}\Bigr) = \varepsilon_{1A}\Bigl(1 + \tfrac{0.5}{0.3}\Bigr) = 2.667\,\varepsilon_{1A} $$
+          $$ \varepsilon_{1A} = \frac{0.0953}{2.667} = 0.0357 $$
+
+          <p><b>Stress in parent zone:</b> $\sigma_{1A} = 300 \times 0.0357 = \mathbf{10.71\text{ MPa}}$.</p>
+
+          <p><b>Current cross-section (incompressibility, β_A = −0.5):</b></p>
+          $$ \varepsilon_{3A} = -0.5\,\varepsilon_{1A} = -0.01785 \;\Rightarrow\; t = 1.5\,e^{-0.01785} = \mathbf{1.47\text{ mm}} $$
+          $$ \varepsilon_{2A} = -0.5\,\varepsilon_{1A} = -0.01785 \;\Rightarrow\; w = 12\,e^{-0.01785} = \mathbf{11.79\text{ mm}} $$
+
+          <p><b>Tensile force:</b></p>
+          $$ \boxed{F = \sigma_{1A}\cdot t \cdot w = 10.71 \times 1.47 \times 11.79 = 185.6\text{ N}} $$
+
+          <p class="small"><b>Sanity check:</b> the weld is <em>thicker</em> than the parent (1.6 vs 1.5 mm), so it carries a smaller longitudinal stress per unit area; the parent yields first and the parent's reduced section sets the load. Same problem, same answer in 2020 Q5b and 2025 Q3b.</p>
+        </div>
+      </details>
+
       <div class="cross-nav cross-nav-end">
         <div class="cn-left">
           <div class="cn-eyebrow">DONE WITH THIS SET?</div>
@@ -7944,6 +8941,109 @@ window.bindSlider = function(sliderId, render){
       </div>
     </section>
 
+<section class="topic" id="s25" data-priority="top">
+      <div class="topic-head">
+        <h2>25 · Systems engineering</h2>
+        <span class="audit-tag memorise" title="All bookwork — verbatim definitions matter">📕 Memorise</span>
+        <span class="priority-badge top">Must do</span>
+        <label class="done-toggle"><input type="checkbox" data-done="s25"> Mark done</label>
+      </div>
+      <p class="topic-tagline">2024 Q4 (20%) · 2025 Q4 (20%). Same template both years — definitions, hierarchy, multiple-choice. Easy free marks if drilled.</p>
+      <div class="cross-nav" style="margin: 0 0 12px 0;">
+        <div class="cn-left">
+          <div class="cn-eyebrow">NEW TO THIS TOPIC?</div>
+          <div class="cn-title">Read the theory first — Systems engineering</div>
+          <div class="cn-sub">Form, Function, Operand definitions + four-level vehicle hierarchy + the architectural-decision filter.</div>
+        </div>
+        <a class="cn-button" href="javascript:void(0)" onclick="gotoSection('crashcourse','c-systems')">📖 Open theory <span class="arr">→</span></a>
+      </div>
+
+      <details class="qbox" open>
+        <summary>
+          <span class="qid">2025 Q4 (20%) — vehicle hierarchy + form/function/skateboard</span>
+          <span class="qtag">Just-do-it</span>
+        </summary>
+        <div class="qhead"><b>The design and manufacturing process in the automotive industry follows the method of systems engineering.</b></div>
+
+        <p><b>(a)</b> In the context of top-down functional design of a vehicle:</p>
+        <ul>
+          <li>(i) <b>List three key tasks under vehicle specs &amp; requirements.</b> [3%]</li>
+          <li>(ii) <b>List three key tasks under system level design.</b> [3%]</li>
+          <li>(iii) <b>List three key tasks under sub-system level design.</b> [3%]</li>
+          <li>(iv) <b>State the primary task under component level design.</b> [1%]</li>
+        </ul>
+        <p><b>(b)</b> Briefly state the definition of <b>Form</b>. [1%]</p>
+        <p><b>(c)</b> Briefly state the definition of <b>Function</b>. [1%]</p>
+        <p><b>(d)</b> For a skateboard system, select the most connected architectural decisions: A Board material strength · B Wheel bearing manufacturer · C Maximum lean angle · D Top surface coating colour. [4%]</p>
+        <p><b>(e)</b> Which apply to Form? A objects + structure · B Form alone predicts emergence · C decomposable into sub-forms. [4%]</p>
+
+        <div class="answer-box">
+          <span class="ans-label">📝 Verbatim solution</span>
+          <p><b>(a) Vehicle specs &amp; requirements:</b></p>
+          <ol>
+            <li>Solution-neutral problem statement</li>
+            <li>Concept development, including Form (objects + structure) and Function</li>
+            <li>Architecture selection (family of products)</li>
+          </ol>
+          <p><b>(a) System level:</b></p>
+          <ol>
+            <li>Functional analysis</li>
+            <li>System development</li>
+            <li>Form decomposition of system (level 2)</li>
+          </ol>
+          <p><b>(a) Sub-system level:</b></p>
+          <ol>
+            <li>Functional analysis</li>
+            <li>Sub-system development</li>
+            <li>Form decomposition to components (level 3)</li>
+          </ol>
+          <p><b>(a)(iv) Component level:</b> Component development.</p>
+          <p><b>(b) Form</b> = the physical and informational embodiment of a system.</p>
+          <p><b>(c) Function</b> = what the system does and is expressed as process and operand.</p>
+          <p><b>(d) AC.</b> The board material is a categorical decision, intricately linked physically and in the decision space with nearly all other decisions; it sets the board's rigidity → directly drives performance sensitivity. Maximum lean angle is not categorical (continuous values 7°, 8°, 9°…) but is strongly connected (determines wheel diameter, height of board, many other decisions) AND sensitive (more lean → sharper turns → big controllability impact). The top-surface coating colour and bearing manufacturer can both be changed mid-design — less connected, less sensitive.</p>
+          <p><b>(e) AC.</b> Form is the basic physical component plus relationships among elements; a higher-level form decomposes into sub-forms. Form alone <em>cannot</em> predict emergence — emergence occurs in the functional domain.</p>
+        </div>
+      </details>
+
+      <details class="qbox">
+        <summary>
+          <span class="qid">2024 Q4 (20%) — Form, Function, BA flight operands, skateboard</span>
+          <span class="qtag">Just-do-it</span>
+        </summary>
+        <div class="qhead"><b>In the context of systems engineering:</b></div>
+
+        <p><b>(a)</b> Briefly state the definition of <b>Form</b>. [4%]</p>
+        <p><b>(b)</b> Briefly state the definition of <b>Function</b>. [4%]</p>
+        <p><b>(c)</b> For a scheduled British Airways flight London → New York, identify the most likely <b>operands</b> associated with externally-delivered functions: A mechanic · B 150 customer passengers · C Airbus A320 · D pilots · E flight attendants · F cargo. [4%]</p>
+        <p><b>(d)</b> For a skateboard, select the architectural decisions: A board material strength · B wheel bearing manufacturer · C max lean angle · D top-surface coating thickness. [4%]</p>
+        <p><b>(e)</b> Which apply to Form? A objects + structure · B form alone predicts emergence · C decomposable into sub-forms. [4%]</p>
+
+        <div class="answer-box">
+          <span class="ans-label">📝 Verbatim solution</span>
+          <p><b>(a) Form</b> = the physical and informational embodiment of a system.</p>
+          <p><b>(b) Function</b> = what the system does and is expressed as process and operand.</p>
+          <p><b>(c) BF.</b> A system is comprised of function and form. Function is made up of a process, acting on an operand of value that is changed or transformed by the process. In this system, the function is flying and transportation is the desired emergence. <b>Passengers (B)</b> are operands because their locational state changes as a result of the process (transported London → New York). <b>Cargo (F)</b> is also an operand because it is transported, either for passengers or as a separate paid service. The plane (C), pilots (D), flight attendants (E) and ground mechanic (A) are <em>forms</em> that enable the function — even when physically moved, this is incidental rather than the value the function delivers.</p>
+          <p><b>(d) AC.</b> Same reasoning as 2025 Q4d. Board material strength is categorical + highly connected + sensitive. Maximum lean angle is connected + sensitive even though continuous. Wheel-bearing manufacturer and coating thickness are easily changed and not strongly connected — not architectural.</p>
+          <p><b>(e) AC.</b> Form = physical component + relationships; decomposable hierarchically. Form alone cannot predict emergence (functional domain).</p>
+        </div>
+      </details>
+
+      <div class="cross-nav cross-nav-end">
+        <div class="cn-left">
+          <div class="cn-eyebrow">DONE WITH THIS SET?</div>
+          <div class="cn-title">Tick it off and move on</div>
+          <div class="cn-sub">40% of the recent two papers — high-yield, low-effort if drilled.</div>
+        </div>
+        <a class="cn-button cn-button-secondary" href="javascript:void(0)" onclick="gotoSection('crashcourse','c-systems')">📖 Re-read theory <span class="arr">→</span></a>
+        <div class="cn-bottom-row">
+          <button class="cn-mark-btn" data-mark="prac" data-key="s25" onclick="markFromButton(this)">
+            <span class="plain">✓ Mark questions as done</span>
+            <span class="tick">✓ Done — undo</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
 <div class="wildcard" id="wildcard">
       <h2>Topics lectured but never examined (2020–2025)</h2>
       <p class="wc-sub">These appear in the lecture notes but haven't been tested in any past paper I checked. If 2026's examiners decide to break new ground, these are the most likely candidates. Worth at least <em>reading</em> the relevant crashcourse section so you can recognise the topic, even if you don't drill it.</p>
@@ -8289,8 +9389,8 @@ function updateProgress(){
   const TOPIC_IDS = ['stress-tensor','strain-tensor','yield-criteria','plasticity','viscoplasticity',
     'stress-states','plane-stress','anisotropy','fld','rolling','blanking','bending',
     'deep-drawing','thf','spinning','extrusion','forging','hot-stamping','hfq','tailored',
-    'testing','fe-sim','digitization','superalloys'];
-  const PRAC_IDS = Array.from({length:24}, (_,i) => 's' + (i+1));
+    'testing','fe-sim','digitization','superalloys','systems'];
+  const PRAC_IDS = Array.from({length:25}, (_,i) => 's' + (i+1));
   
   const crashTotal = TOPIC_IDS.length;
   const pracTotal = PRAC_IDS.length;
@@ -8497,6 +9597,7 @@ const SIDEBAR_GROUPS = {
     { label: 'Hot forming', ids: ['c-hot-stamping','c-hfq','c-tailored'] },
     { label: 'Testing & ops', ids: ['c-testing','c-fe-sim','c-digitization'] },
     { label: 'Materials', ids: ['c-superalloys'] },
+    { label: 'Systems', ids: ['c-systems'] },
     { label: 'Reference', ids: ['exam-map','revision-card','formulae','legend'] },
   ],
   practice: [
@@ -8506,6 +9607,7 @@ const SIDEBAR_GROUPS = {
     { label: 'Hot forming', ids: ['s18','s19','s20'] },
     { label: 'Testing & ops', ids: ['s21','s22','s23'] },
     { label: 'Materials', ids: ['s24'] },
+    { label: 'Systems', ids: ['s25'] },
     { label: 'Bonus', ids: ['wildcard','priority-list'] },
   ],
 };
@@ -8627,8 +9729,8 @@ function updateSidebarStats(tabName){
   const TOPIC_IDS = ['stress-tensor','strain-tensor','yield-criteria','plasticity','viscoplasticity',
     'stress-states','plane-stress','anisotropy','fld','rolling','blanking','bending',
     'deep-drawing','thf','spinning','extrusion','forging','hot-stamping','hfq','tailored',
-    'testing','fe-sim','digitization','superalloys'];
-  const PRAC_IDS = Array.from({length:24}, (_,i) => 's' + (i+1));
+    'testing','fe-sim','digitization','superalloys','systems'];
+  const PRAC_IDS = Array.from({length:25}, (_,i) => 's' + (i+1));
   
   let done, total;
   if(tabName === 'crashcourse'){
